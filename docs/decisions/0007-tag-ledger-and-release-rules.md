@@ -48,14 +48,31 @@ they receive. Git itself keeps no history of where a tag used to point.
 - When R5 reports tag `vX` as rewritten or deleted in a run, R2 emits nothing for X in that run. The
   ledger event is the root cause; a second issue for the same tag would add noise, not information.
 
+### R1: VERSION on main (amended in session 2b)
+
+R1 compares `VERSION` at `main` with the latest release tag:
+
+| Situation | Subject | Fires |
+|---|---|---|
+| `VERSION` absent | `version:missing` | yes |
+| `VERSION` present but not `X.Y.Z` (for example `1.2` or `v1.2.3`) | `version:invalid` | yes |
+| `VERSION` present, no release tag | `tag:none` | yes |
+| `VERSION` below the latest tag | `version:behind` | yes |
+| `VERSION` equal to the latest tag | none | no |
+| `VERSION` above the latest tag | none | no |
+
+`version:invalid` replaces session 2's use of `version:missing` for an unparseable `VERSION`.
+
 ### R1 yields to R2
 
-- R1 checks `VERSION` on `main` against the latest tag. When `VERSION` is ahead of the latest tag and a
-  release commit for that version exists, the problem is the missing tag. R2 reports it, and R1 stays
-  silent: one issue per problem.
+- When `VERSION` is ahead of the latest tag and a release commit for that version exists, the problem
+  is the missing tag. Once the one-day grace has passed, R2 reports it; inside the grace, silence is
+  correct. R1 stays silent in both cases: one issue per problem.
 - `VERSION` ahead of the latest tag **without** a release commit is a release in progress, and nothing
   fires.
-- Inside the one-day grace, neither rule fires.
+- The first specification had a fourth R1 case ("VERSION ahead, a release commit exists, and R2 does not
+  fire"). It had no subject and was reachable only inside the grace, where it would have defeated the
+  grace. It is **removed from the specification** (session 2b).
 
 ### Bootstrap limitation
 

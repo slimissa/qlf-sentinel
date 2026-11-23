@@ -75,7 +75,7 @@ class R2(_Base):
 
 
 class R1(_Base):
-    """VERSION on main is missing, behind the latest tag, or has no tag at all."""
+    """VERSION on main is missing, not X.Y.Z, behind the latest tag, or has no tag at all."""
 
     def __init__(self) -> None:
         super().__init__("R1", frozenset({"version_main", "latest_tag", "reason"}))
@@ -91,16 +91,16 @@ class R1(_Base):
             return fire("version", "missing", "VERSION is absent at main")
         version = _v(snap.version_main)
         if version is None:
-            return fire("version", "missing", "VERSION at main is not X.Y.Z")
+            return fire("version", "invalid", "VERSION at main is not X.Y.Z")
         if snap.latest_tag is None:
             return fire("tag", "none", "VERSION exists but there is no release tag")
         latest = _v(snap.latest_tag[1:])
         assert latest is not None
         if version < latest:
             return fire("version", "behind", f"VERSION {snap.version_main} is behind {snap.latest_tag}")
-        # VERSION == latest tag: consistent. VERSION > latest tag: a release in progress, or an untagged
-        # release that R2 reports (binding decision 6: R1 yields to R2). The remaining case (a release
-        # commit inside R2's one-day grace) is deliberately silent; see the session 2 report.
+        # VERSION == latest tag: consistent. VERSION > latest tag: a release in progress, or a release that
+        # R2 reports once its one-day grace has passed (R1 yields to R2). Inside the grace, silence is
+        # correct (ADR 0007).
         return []
 
 

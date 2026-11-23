@@ -49,19 +49,21 @@ reports a `not_applicable` one.
 
 - **Definition.** Every vendored snapshot of a QuantOS registry, `tools/<sibling>_snapshot.json` with
   `<sibling>` in {`iso4217`, `iso3166`, `iso10383`, `exchange_calendar`}, has a sibling file
-  `tools/<sibling>_snapshot.meta.json` whose **top-level** object has:
+  `tools/<sibling>_snapshot.meta.json` whose **`meta` object** contains:
   - `source` (string),
   - `source_version` (SemVer),
   - `vendored_at` (date, `YYYY-MM-DD`),
   - `review_by` (date, `YYYY-MM-DD`),
   - `refresh_cadence` (string).
-  
-  Keys nested inside another object (for example under `meta`) do not count.
+
+  Top-level copies of these keys are allowed and ignored: only the `meta` object counts. This follows
+  the ecosystem's convention, which `tools/check_snapshot_freshness.py` in the registries reads as
+  `meta.review_by` (amended in session 2b; the first wording required the keys at the top level).
 - **Why.** A vendored snapshot silently ages. Its provenance and review date must be machine-readable
   so that staleness can be judged (later snapshot rules).
 - **Detection (at the detection point).** For each sibling snapshot present, the `.meta.json` exists,
-  parses to an object, and has the five keys at the top level with the types above. Every present
-  snapshot must pass; the `detail` names the first that fails.
+  parses to an object, has a `meta` object, and that object has the five keys with the types above.
+  Every present snapshot must pass; the `detail` names the first that fails.
 - **Scope.** Only the four registry snapshot names above count. Snapshots of non-registry data (for
   example iso3166's EU membership snapshots) are out of scope.
 - **Applicability.** Clients that vendor at least one registry snapshot. Others: `not_applicable`.

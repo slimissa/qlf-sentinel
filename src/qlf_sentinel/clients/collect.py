@@ -138,9 +138,12 @@ def _cc2(tree: _Tree, where: str) -> ContractItem:
             return ContractItem("missing", f"{meta_path} {err}")
         if not isinstance(data, dict):
             return ContractItem("missing", f"{meta_path} is not an object")
+        if not isinstance(data.get("meta"), dict):
+            return ContractItem("missing", f"{meta_path} has no meta object")
+        data = data["meta"]  # top-level copies of the keys are allowed and ignored
         absent = [k for k in CC2_KEYS if k not in data]
         if absent:
-            return ContractItem("missing", f"{meta_path} lacks top-level {', '.join(absent)}")
+            return ContractItem("missing", f"{meta_path} meta lacks {', '.join(absent)}")
         if not isinstance(data["source"], str) or not isinstance(data["refresh_cadence"], str):
             return ContractItem("missing", f"{meta_path}: source and refresh_cadence must be strings")
         if not isinstance(data["source_version"], str) or not SEMVER.match(data["source_version"]):

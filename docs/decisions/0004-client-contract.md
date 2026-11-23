@@ -12,7 +12,9 @@ in `docs/client-contract.md`; this record fixes the decisions behind them.
 
 - **The items.**
   - CC-1 Release manifest: `registry_release.json` and `registry_release.schema.json` at the root.
-  - CC-2 Vendoring metadata: a top-level `.meta.json` for every vendored registry snapshot.
+  - CC-2 Vendoring metadata: a `.meta.json` whose `meta` object carries `source`, `source_version`,
+    `vendored_at`, `review_by` and `refresh_cadence`, for every vendored registry snapshot. Top-level
+    copies are ignored (amended in session 2b to follow the registries' `meta` convention).
   - CC-3 Gate inventory: `tools/sentinel_gates.json`, valid against `schema/sentinel_gates.schema.json`.
   - CC-4 Source inventory: `tools/sentinel_sources.json` with a `sources` array.
   - CC-5 Consumers: `tools/consumers.json` with a `consumers` array.

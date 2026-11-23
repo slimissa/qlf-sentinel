@@ -179,7 +179,9 @@ def test_r1_yields_to_r2_for_the_same_version(snaps) -> None:
     "version_main,tags,subject,reason",
     [
         (None, {}, "version:missing", "absent"),
-        ("1.2", {"v1.0.0": "a" * 40}, "version:missing", "not X.Y.Z"),
+        ("1.2", {"v1.0.0": "a" * 40}, "version:invalid", "not X.Y.Z"),
+        ("v1.2.3", {"v1.0.0": "a" * 40}, "version:invalid", "not X.Y.Z"),
+        ("1.2", {}, "version:invalid", "not X.Y.Z"),
         ("1.0.0", {}, "tag:none", "no release tag"),
         ("0.9.9", {"v1.0.0": "a" * 40}, "version:behind", "behind"),
     ],

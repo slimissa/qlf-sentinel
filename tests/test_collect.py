@@ -143,19 +143,28 @@ def _released(r, version="1.0.0"):
     r.tag(f"v{version}", "2026-11-01")
 
 
-META = {"source": "iso4217", "source_version": "1.9.4", "vendored_at": "2026-11-01",
+KEYS = {"source": "iso4217", "source_version": "1.9.4", "vendored_at": "2026-11-01",
         "review_by": "2027-05-01", "refresh_cadence": "monthly"}
+META = {"meta": KEYS}
+
+
+def _without(d: dict, key: str) -> dict:
+    return {k: v for k, v in d.items() if k != key}
 
 
 @pytest.mark.parametrize(
     "meta,status,needle",
     [
-        (META, "satisfied", "metadata valid"),
+        (META, "satisfied", "metadata valid"),  # keys only in meta
+        (dict(KEYS, meta=KEYS), "satisfied", "metadata valid"),  # keys in both places
+        (dict(KEYS, meta=_without(KEYS, "review_by")), "missing", "meta lacks review_by"),  # top-level copy ignored
+        (KEYS, "missing", "has no meta object"),  # session 2 shape: top level only
+        ({"meta": "x"}, "missing", "has no meta object"),
         (None, "missing", "not found"),
-        ({"meta": META}, "missing", "lacks top-level"),
-        (dict(META, source_version="1.9"), "missing", "SemVer"),
-        (dict(META, review_by="2027-13-01"), "missing", "review_by"),
-        (dict(META, source=3), "missing", "strings"),
+        ({"meta": dict(KEYS, source_version="1.9")}, "missing", "SemVer"),
+        ({"meta": dict(KEYS, review_by="2027-13-01")}, "missing", "review_by"),
+        ({"meta": dict(KEYS, vendored_at=20261101)}, "missing", "vendored_at"),
+        ({"meta": dict(KEYS, source=3)}, "missing", "strings"),
         ("not json", "missing", "not valid JSON"),
         ([1], "missing", "not an object"),
     ],
@@ -168,7 +177,7 @@ def test_cc2(tmp_path, meta, status, needle) -> None:
             r.write("tools/iso4217_snapshot.meta.json", meta if not isinstance(meta, list) else "[1]")
         _released(r)
     item = _one(tmp_path, build).contract["CC-2"]
-    assert item.status == status and needle in item.detail
+    assert item.status == status and needle in item.detail, item.detail
 
 
 def test_cc2_non_registry_snapshots_are_out_of_scope(tmp_path) -> None:
