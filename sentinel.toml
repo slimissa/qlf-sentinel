@@ -1,0 +1,46 @@
+# qlf-sentinel configuration. Holds no secrets: tokens and HMAC keys come from
+# the CI environment at run time and are never written here.
+
+[clients.iso4217]
+repo = "slimissa/iso4217"
+visibility = "public"
+
+[clients.iso3166]
+repo = "slimissa/iso3166"
+visibility = "public"
+
+[clients.iso10383]
+repo = "slimissa/iso10383"
+visibility = "public"
+
+[clients.exchange-calendar]
+repo = "slimissa/exchange-calendar"
+visibility = "public"
+
+[clients.asset-identifiers]
+repo = "slimissa/asset-identifiers"
+visibility = "public"
+
+[clients.corporate-actions]
+repo = "slimissa/corporate-actions"
+visibility = "public"
+
+[clients.asset-identifiers-data]
+repo = "slimissa/asset-identifiers-data"
+visibility = "private"
+
+[channels]
+github = true
+telegram = false
+email = false
+
+[policy]
+streak_needed_default = 1
+resolve_after_absent = 2
+reopen_window_days = 30
+
+[policy.escalate_after]
+error = 2
+warning = 4
+
+[policy.streak_needed]
