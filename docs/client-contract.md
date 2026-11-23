@@ -41,7 +41,7 @@ reports a `not_applicable` one.
   5. `files` is an array; every entry is an object whose `path` is a non-empty string, `sha256` is 64
      lowercase hex and `bytes` is an integer ≥ 0. Extra keys in an entry (for example `layer`) are
      allowed and ignored.
-  
+
   The schema file must exist; Sentinel does not validate the manifest against it.
 - **Applicability.** Every client.
 

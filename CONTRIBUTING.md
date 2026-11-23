@@ -13,7 +13,8 @@
   and explain why in the commit message.
 - Tests never open network connections and never read the system clock; the harness enforces both.
 - Run the full gate in the foreground before every commit:
-  `pytest --cov=qlf_sentinel.findings --cov=qlf_sentinel.report --cov-fail-under=95` and
+  `pytest --cov=qlf_sentinel.findings --cov=qlf_sentinel.report --cov=qlf_sentinel.clients
+  --cov=qlf_sentinel.rules --cov=qlf_sentinel.pipeline --cov-fail-under=95` (the command CI runs) and
   `python tools/check_mojibake.py`.
 
 ## Staging and commits

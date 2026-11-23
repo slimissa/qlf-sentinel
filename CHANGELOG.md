@@ -7,6 +7,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+- Session 2b: per-client `release_subject` in `sentinel.toml`, validated as an anchored regex with one
+  version capture group. iso3166's subject is read from its own release script.
+- Session 2b: rule R1 reports `version:invalid` for a `VERSION` that is not `X.Y.Z`.
+- Session 2b: the git allowlist accepts `merge-base --is-ancestor A B`, and only that form.
 - Session 2: client contract CC-1 to CC-6 with detection rules (`docs/client-contract.md`, ADR 0004).
 - Session 2: client snapshot schema and model, collected from a local git clone by a hermetic git
   wrapper restricted to read-only subcommands.
@@ -26,6 +30,13 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Changed
 
+- Session 2b: R2 accepts retried releases. A tag is valid when it exists, is on `main`, equals or descends
+  from a release commit of its version, and carries that version in `VERSION`; the first failing
+  condition is reported as `reason` (ADR 0007).
+- Session 2b: R2 yields to R5 for a tag that R5 reports as rewritten or deleted (ADR 0007).
+- Session 2b: CC-2 reads the vendoring keys from the `meta` object; top-level copies are ignored
+  (ADR 0004).
+- Session 2b: R1's former fourth case is removed from the specification (ADR 0007).
 - Session 2: the subject kind `version` is added for rule R1 (ADR 0002).
 - Session 2: ADR 0002 amended. At S9, labels cannot move a non-issue-bearing state, but the real value
   of the accepted label still governs `accepted_hash` bookkeeping.
