@@ -23,6 +23,25 @@ _SECRET_PATTERNS = (
 )
 
 
+DEFAULT_RELEASE_SUBJECT = r"^Release v(\d+\.\d+\.\d+)$"
+_VERSION_GROUP = r"(\d+\.\d+\.\d+)"
+
+
+def release_subject_error(pattern: str) -> str | None:
+    """Why ``pattern`` is not a valid release subject regex, or None when it is."""
+    try:
+        compiled = re.compile(pattern)
+    except re.error as exc:
+        return f"does not compile ({exc})"
+    if not pattern.startswith("^") or not pattern.endswith("$") or pattern.endswith("\\$"):
+        return "must be anchored with ^...$"
+    if compiled.groups != 1:
+        return f"must have exactly one capture group, has {compiled.groups}"
+    if pattern.count(_VERSION_GROUP) != 1:
+        return f"its capture group must be exactly {_VERSION_GROUP}"
+    return None
+
+
 class ConfigError(ValueError):
     """The configuration file is invalid or looks like it contains a secret."""
 
@@ -32,6 +51,12 @@ class ClientConfig:
     name: str
     repo: str
     visibility: str
+    release_subject: str = DEFAULT_RELEASE_SUBJECT
+
+    def __post_init__(self) -> None:
+        error = release_subject_error(self.release_subject)
+        if error:
+            raise ConfigError(f"client {self.name}: release_subject {error}")
 
 
 @dataclass(frozen=True)
@@ -85,7 +110,8 @@ def parse(data: Mapping[str, Any]) -> Config:
         raise ConfigError(f"sentinel.toml invalid at {where}: {e.message}")
     pol = data["policy"]
     return Config(
-        clients=tuple(ClientConfig(name, c["repo"], c["visibility"]) for name, c in sorted(data["clients"].items())),
+        clients=tuple(ClientConfig(name, c["repo"], c["visibility"], c.get("release_subject", DEFAULT_RELEASE_SUBJECT))
+                      for name, c in sorted(data["clients"].items())),
         channels=Channels(**data["channels"]),
         policy=Policy(
             streak_needed=dict(pol.get("streak_needed", {})),

@@ -33,6 +33,12 @@
               "public",
               "private"
             ]
+          },
+          "release_subject": {
+            "type": "string",
+            "pattern": "^\\^.*\\$$",
+            "minLength": 2,
+            "description": "Regex for the client's release commit subject: anchored ^...$, exactly one capture group (\\d+\\.\\d+\\.\\d+). Default: ^Release v(\\d+\\.\\d+\\.\\d+)$"
           }
         }
       }

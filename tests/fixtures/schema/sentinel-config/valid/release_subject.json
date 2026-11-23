@@ -1,0 +1,30 @@
+{
+  "clients": {
+    "iso4217": {
+      "repo": "slimissa/iso4217",
+      "visibility": "public",
+      "release_subject": "^chore: release v(\\d+\\.\\d+\\.\\d+)$"
+    },
+    "asset-identifiers-data": {
+      "repo": "slimissa/asset-identifiers-data",
+      "visibility": "private"
+    }
+  },
+  "channels": {
+    "github": true,
+    "telegram": false,
+    "email": false
+  },
+  "policy": {
+    "streak_needed_default": 1,
+    "streak_needed": {
+      "G1": 2
+    },
+    "escalate_after": {
+      "error": 2,
+      "warning": 4
+    },
+    "resolve_after_absent": 2,
+    "reopen_window_days": 30
+  }
+}

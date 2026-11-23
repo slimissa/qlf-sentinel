@@ -1,5 +1,9 @@
 # qlf-sentinel configuration. Holds no secrets: tokens and HMAC keys come from
 # the CI environment at run time and are never written here.
+#
+# release_subject: regex for a client's release commit subject, read from the registry's own release
+# script. Clients without it use the default ^Release v(\d+\.\d+\.\d+)$ (iso4217, iso10383,
+# exchange-calendar and corporate-actions write that subject; asset-identifiers has no release script).
 
 [clients.iso4217]
 repo = "slimissa/iso4217"
@@ -8,6 +12,8 @@ visibility = "public"
 [clients.iso3166]
 repo = "slimissa/iso3166"
 visibility = "public"
+# From slimissa/iso3166 scripts/release.sh:514-515 (git commit -F - <<MSG / chore: release v$VERSION).
+release_subject = '^chore: release v(\d+\.\d+\.\d+)$'
 
 [clients.iso10383]
 repo = "slimissa/iso10383"

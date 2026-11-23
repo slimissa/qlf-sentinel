@@ -17,7 +17,6 @@ from .snapshot import (Checksums, ClientSnapshot, ContractItem, Digest, FileEntr
                        ReleaseTag)
 
 TAG_RE = re.compile(r"^v(\d+)\.(\d+)\.(\d+)$")
-RELEASE_SUBJECT_RE = re.compile(r"^Release v(\d+\.\d+\.\d+)$")
 HEX40 = re.compile(r"^[0-9a-f]{40}$")
 HEX64 = re.compile(r"^[0-9a-f]{64}$")
 SEMVER = re.compile(r"^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)(-[0-9A-Za-z.-]+)?(\+[0-9A-Za-z.-]+)?$")
@@ -262,6 +261,7 @@ def collect(client: ClientConfig, repo: Path, run: RunDate) -> ClientSnapshot:
             tags[name] = commit
     latest = max(tags, key=tag_version) if tags else None
 
+    subject_re = re.compile(client.release_subject)
     log = git(repo, "log", "--topo-order", "--format=%H%x1f%cI%x1f%s%x1e", "refs/heads/main")
     releases = []
     newest: dict[str, str] = {}  # topo order lists children first: the first hit per version is the newest
@@ -270,7 +270,7 @@ def collect(client: ClientConfig, repo: Path, run: RunDate) -> ClientSnapshot:
         if not rec:
             continue
         sha, cdate, subject = rec.split("\x1f", 2)
-        m = RELEASE_SUBJECT_RE.match(subject)
+        m = subject_re.match(subject)
         if m:
             releases.append(ReleaseCommit(m.group(1), sha, date.fromisoformat(cdate[:10])))
             newest.setdefault(m.group(1), sha)
