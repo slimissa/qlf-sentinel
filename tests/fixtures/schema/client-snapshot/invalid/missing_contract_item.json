@@ -55,6 +55,17 @@
     ],
     "version": "1.1.0"
   },
+  "release_tags": {
+    "1.1.0": {
+      "descends_from": [
+        "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      ],
+      "newest_release_commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "on_main": true,
+      "tag_commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "version_at_tag": "1.1.0"
+    }
+  },
   "tags": {
     "v1.0.0": "cccccccccccccccccccccccccccccccccccccccc",
     "v1.1.0": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"

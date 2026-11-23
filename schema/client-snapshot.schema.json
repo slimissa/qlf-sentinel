@@ -14,6 +14,7 @@
     "version_main",
     "version_latest_tag",
     "release_commits",
+    "release_tags",
     "contract",
     "release_manifest",
     "checksums",
@@ -101,6 +102,60 @@
           "commit_date": {
             "type": "string",
             "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$"
+          }
+        }
+      }
+    },
+    "release_tags": {
+      "type": "object",
+      "propertyNames": {
+        "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "newest_release_commit",
+          "tag_commit",
+          "on_main",
+          "descends_from",
+          "version_at_tag"
+        ],
+        "properties": {
+          "newest_release_commit": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{40}$"
+          },
+          "tag_commit": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "type": "string",
+                "pattern": "^[0-9a-f]{40}$"
+              }
+            ]
+          },
+          "on_main": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "descends_from": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{40}$"
+            }
+          },
+          "version_at_tag": {
+            "type": [
+              "string",
+              "null"
+            ]
           }
         }
       }

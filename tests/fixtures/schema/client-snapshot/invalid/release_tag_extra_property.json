@@ -1,0 +1,81 @@
+{
+  "checksums": {
+    "algorithm": "sha256",
+    "files": {
+      "exchanges/X.json": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    }
+  },
+  "client": "iso10383",
+  "collected_on": "2026-11-23",
+  "contract": {
+    "CC-1": {
+      "detail": "ok",
+      "status": "satisfied"
+    },
+    "CC-2": {
+      "detail": "no registry snapshot vendored",
+      "status": "not_applicable"
+    },
+    "CC-3": {
+      "detail": "tools/sentinel_gates.json not found",
+      "status": "missing"
+    },
+    "CC-4": {
+      "detail": "absent",
+      "status": "missing"
+    },
+    "CC-5": {
+      "detail": "ok",
+      "status": "satisfied"
+    },
+    "CC-6": {
+      "detail": "ok",
+      "status": "satisfied"
+    }
+  },
+  "file_digests_at_tag": {
+    "exchanges/X.json": null,
+    "iso10383.json": {
+      "bytes": 10,
+      "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    }
+  },
+  "latest_tag": "v1.1.0",
+  "main_commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "release_commits": [
+    {
+      "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "commit_date": "2026-11-20",
+      "version": "1.1.0"
+    }
+  ],
+  "release_manifest": {
+    "files": [
+      {
+        "bytes": 10,
+        "path": "iso10383.json",
+        "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+      }
+    ],
+    "version": "1.1.0"
+  },
+  "release_tags": {
+    "1.1.0": {
+      "descends_from": [
+        "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      ],
+      "newest_release_commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "on_main": true,
+      "reason": "missing",
+      "tag_commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "version_at_tag": "1.1.0"
+    }
+  },
+  "tags": {
+    "v1.0.0": "cccccccccccccccccccccccccccccccccccccccc",
+    "v1.1.0": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  },
+  "version_latest_tag": "1.1.0",
+  "version_main": "1.1.0",
+  "visibility": "public"
+}

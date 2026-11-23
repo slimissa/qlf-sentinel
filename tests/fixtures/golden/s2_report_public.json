@@ -168,6 +168,7 @@
       "client": "untagged-release",
       "confidence": "confirmed",
       "evidence": {
+        "reason": "missing",
         "release_commit": "a3142e00bf0620442f197652b6fcdaaa78e7218d",
         "tag_commit": null,
         "version": "1.9.5"

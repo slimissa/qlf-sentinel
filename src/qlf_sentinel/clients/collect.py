@@ -12,8 +12,9 @@ from typing import Any
 from .._schemas import first_error
 from ..clock import RunDate
 from ..config import ClientConfig
-from .git import as_bytes, git
-from .snapshot import Checksums, ClientSnapshot, ContractItem, Digest, FileEntry, ReleaseCommit, ReleaseManifest
+from .git import as_bytes, git, is_ancestor
+from .snapshot import (Checksums, ClientSnapshot, ContractItem, Digest, FileEntry, ReleaseCommit, ReleaseManifest,
+                       ReleaseTag)
 
 TAG_RE = re.compile(r"^v(\d+)\.(\d+)\.(\d+)$")
 RELEASE_SUBJECT_RE = re.compile(r"^Release v(\d+\.\d+\.\d+)$")
@@ -210,6 +211,38 @@ def _version(tree: _Tree) -> str | None:
     return None if blob is None else blob.decode("utf-8", "replace").strip()
 
 
+def _version_at(repo: Path, commit: str) -> str | None:
+    listing = git(repo, "ls-tree", "-z", commit, "--", "VERSION")
+    record = listing.split("\0")[0]
+    if not record:
+        return None
+    meta, _, _path = record.partition("\t")
+    _mode, kind, sha = meta.split(" ")
+    if kind != "blob":
+        return None
+    return as_bytes(git(repo, "cat-file", "blob", sha)).decode("utf-8", "replace").strip()
+
+
+def _release_tags(repo: Path, main_commit: str, tags: dict[str, str], releases: list[ReleaseCommit],
+                  newest: dict[str, str]) -> dict[str, ReleaseTag]:
+    """Facts behind R2's conditions (b)-(d) for every version that has a release commit."""
+    out: dict[str, ReleaseTag] = {}
+    for version in sorted(newest):
+        tag_commit = tags.get(f"v{version}")
+        if tag_commit is None:
+            out[version] = ReleaseTag(newest[version], None, None, (), None)
+            continue
+        commits = sorted({r.commit for r in releases if r.version == version})
+        out[version] = ReleaseTag(
+            newest_release_commit=newest[version],
+            tag_commit=tag_commit,
+            on_main=is_ancestor(repo, tag_commit, main_commit),
+            descends_from=tuple(c for c in commits if is_ancestor(repo, c, tag_commit)),
+            version_at_tag=_version_at(repo, tag_commit),
+        )
+    return out
+
+
 def collect(client: ClientConfig, repo: Path, run: RunDate) -> ClientSnapshot:
     repo = Path(repo)
     if not repo.is_dir():
@@ -229,8 +262,9 @@ def collect(client: ClientConfig, repo: Path, run: RunDate) -> ClientSnapshot:
             tags[name] = commit
     latest = max(tags, key=tag_version) if tags else None
 
-    log = git(repo, "log", "--format=%H%x1f%cI%x1f%s%x1e", "refs/heads/main")
+    log = git(repo, "log", "--topo-order", "--format=%H%x1f%cI%x1f%s%x1e", "refs/heads/main")
     releases = []
+    newest: dict[str, str] = {}  # topo order lists children first: the first hit per version is the newest
     for rec in log.split("\x1e"):
         rec = rec.strip("\n")
         if not rec:
@@ -239,7 +273,9 @@ def collect(client: ClientConfig, repo: Path, run: RunDate) -> ClientSnapshot:
         m = RELEASE_SUBJECT_RE.match(subject)
         if m:
             releases.append(ReleaseCommit(m.group(1), sha, date.fromisoformat(cdate[:10])))
+            newest.setdefault(m.group(1), sha)
     releases.sort(key=lambda r: (r.commit_date, r.version, r.commit))
+    release_tags = _release_tags(repo, main_commit, tags, releases, newest)
 
     main_tree = _Tree(repo, main_commit)
     tag_tree = _Tree(repo, tags[latest]) if latest else None
@@ -270,5 +306,6 @@ def collect(client: ClientConfig, repo: Path, run: RunDate) -> ClientSnapshot:
         client=client.name, visibility=client.visibility, collected_on=run.value, main_commit=main_commit,
         tags=tags, latest_tag=latest, version_main=_version(main_tree),
         version_latest_tag=_version(tag_tree) if tag_tree else None, release_commits=tuple(releases),
+        release_tags=release_tags,
         contract=contract, release_manifest=manifest, checksums=checksums, file_digests_at_tag=digests,
     )

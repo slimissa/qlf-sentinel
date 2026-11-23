@@ -29,28 +29,48 @@ class _Base:
 
 
 class R2(_Base):
-    """A release commit at least one day old has no tag, or its tag points elsewhere."""
+    """Tag ``vX`` of a released version X is missing or not valid.
+
+    For each version X with at least one release commit at least one day older than the run (the
+    grace lets release.sh tag after its CI poll), tag ``vX`` is valid when (a) it exists, (b) its commit
+    is on ``main``, (c) its commit equals or descends from at least one release commit for X, and
+    (d) ``VERSION`` at the tag is X. The first failing condition is the reason. R2 yields to R5: a tag
+    that R5 reports as rewritten or deleted in this run gets no R2 finding.
+    """
+
+    REASONS = ("missing", "not_on_main", "not_after_release_commit", "version_mismatch")
 
     def __init__(self) -> None:
-        super().__init__("R2", frozenset({"version", "release_commit", "tag_commit"}))
+        super().__init__("R2", frozenset({"version", "release_commit", "tag_commit", "reason"}))
 
-    def failing(self, ctx: RuleContext) -> dict[str, tuple[str, str | None]]:
-        """version -> (release_commit, tag_commit) for every version R2 fires on."""
+    def failing(self, ctx: RuleContext) -> dict[str, tuple[str, str | None, str]]:
+        """version -> (newest release commit, tag commit, reason) for every version R2 fires on."""
         snap, run = ctx.snapshot, ctx.run.value
-        out: dict[str, tuple[str, str | None]] = {}
-        for rc in sorted(snap.release_commits, key=lambda r: (r.commit_date, r.commit)):
-            if (run - rc.commit_date).days < 1:
-                continue  # one-day grace: release.sh tags after a CI poll
-            tag_commit = snap.tags.get(f"v{rc.version}")
-            if tag_commit != rc.commit:
-                out[rc.version] = (rc.commit, tag_commit)  # latest failing entry wins
+        r5_tags = {e.tag for e in ctx.events if e.client == snap.client}
+        due = {rc.version for rc in snap.release_commits if (run - rc.commit_date).days >= 1}
+        out: dict[str, tuple[str, str | None, str]] = {}
+        for version in sorted(due, key=lambda v: _v(v) or (0, 0, 0)):
+            if f"v{version}" in r5_tags:
+                continue  # R2 yields to R5
+            facts = snap.release_tags[version]
+            if facts.tag_commit is None:
+                reason = "missing"
+            elif not facts.on_main:
+                reason = "not_on_main"
+            elif not facts.descends_from:
+                reason = "not_after_release_commit"
+            elif facts.version_at_tag != version:
+                reason = "version_mismatch"
+            else:
+                continue
+            out[version] = (facts.newest_release_commit, facts.tag_commit, reason)
         return out
 
     def evaluate(self, ctx: RuleContext) -> list[Observation]:
         return [
             observe(self, ctx, canonical_subject("tag", f"v{version}"), "error",
-                    {"version": version, "release_commit": rel, "tag_commit": tag})
-            for version, (rel, tag) in sorted(self.failing(ctx).items(), key=lambda kv: _v(kv[0]) or (0, 0, 0))
+                    {"version": version, "release_commit": rel, "tag_commit": tag, "reason": reason})
+            for version, (rel, tag, reason) in self.failing(ctx).items()
         ]
 
 

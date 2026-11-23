@@ -8,8 +8,8 @@ from datetime import date
 import pytest
 
 from qlf_sentinel.clients.collect import collect
-from qlf_sentinel.clients.ledger import LedgerEvent
-from qlf_sentinel.clients.snapshot import Checksums, ReleaseCommit
+from qlf_sentinel.clients.ledger import LedgerEvent, update
+from qlf_sentinel.clients.snapshot import Checksums, ReleaseCommit, ReleaseTag
 from qlf_sentinel.clock import RunDate
 from qlf_sentinel.config import ClientConfig
 from qlf_sentinel.rules import RULE_SET_VERSION
@@ -34,46 +34,97 @@ EXPECTED = {
     "version-behind": [("C1", "contract:CC-1", "info"), ("C1", "contract:CC-3", "info"),
                        ("C1", "contract:CC-4", "info"), ("R1", "version:behind", "error")],
     "noise-tags": [("C1", "contract:CC-1", "info"), ("C1", "contract:CC-3", "info"), ("C1", "contract:CC-4", "info")],
+    # session 2b
+    "retry-later-release-commit": [("C1", "contract:CC-1", "info"), ("C1", "contract:CC-3", "info"),
+                                   ("C1", "contract:CC-4", "info")],
+    "retry-fix-commit": [("C1", "contract:CC-1", "info"), ("C1", "contract:CC-3", "info"), ("C1", "contract:CC-4", "info")],
+    "tag-off-main": [("C1", "contract:CC-1", "info"), ("C1", "contract:CC-3", "info"), ("C1", "contract:CC-4", "info"),
+                     ("R2", "tag:v3.0.0", "error")],
+    "tag-before-release": [("C1", "contract:CC-1", "info"), ("C1", "contract:CC-3", "info"),
+                           ("C1", "contract:CC-4", "info"), ("R2", "tag:v3.0.0", "error")],
+    "tag-version-mismatch": [("C1", "contract:CC-1", "info"), ("C1", "contract:CC-3", "info"),
+                             ("C1", "contract:CC-4", "info"), ("R2", "tag:v3.0.0", "error")],
+    "rewritten-release-tag": [("C1", "contract:CC-1", "info"), ("C1", "contract:CC-3", "info"),
+                              ("C1", "contract:CC-4", "info"), ("R5", "tag:v3.0.0", "error")],
 }
+R2_REASON = {"untagged-release": "missing", "tag-off-main": "not_on_main",
+             "tag-before-release": "not_after_release_commit", "tag-version-mismatch": "version_mismatch"}
 
 
 @pytest.fixture(scope="module")
-def snaps(tmp_path_factory):
+def built(tmp_path_factory):
     root = tmp_path_factory.mktemp("rules")
-    return {name: collect(ClientConfig(name, f"fixtures/{name}", rb.VISIBILITY[name]), fn(root).path, RUN)
-            for name, fn in rb.SCENARIOS.items()}
+    return {name: fn(root) for name, fn in rb.ALL_SCENARIOS.items()}
+
+
+@pytest.fixture(scope="module")
+def snaps(built):
+    return {name: collect(ClientConfig(name, f"fixtures/{name}", rb.VISIBILITY[name]), r.path, RUN)
+            for name, r in built.items()}
+
+
+def _events(built, snaps, name):
+    recorded = getattr(built[name], "recorded_ledger", {})
+    return tuple(update(recorded, snaps[name])[1])
 
 
 def test_expected_table_covers_every_scenario() -> None:
-    assert set(EXPECTED) == set(rb.SCENARIOS)
+    assert set(EXPECTED) == set(rb.ALL_SCENARIOS)
 
 
-@pytest.mark.parametrize("name", list(rb.SCENARIOS))
-def test_every_rule_over_every_scenario(snaps, name) -> None:
-    obs = evaluate_all(RuleContext(snaps[name], RUN))
+@pytest.mark.parametrize("name", list(rb.ALL_SCENARIOS))
+def test_every_rule_over_every_scenario(built, snaps, name) -> None:
+    obs = evaluate_all(RuleContext(snaps[name], RUN, _events(built, snaps, name)))
     assert sorted((o.rule, o.subject, o.severity) for o in obs) == EXPECTED[name]
     assert all(o.client == name for o in obs)
+    reasons = {o.evidence["reason"] for o in obs if o.rule == "R2"}
+    assert reasons == ({R2_REASON[name]} if name in R2_REASON else set())
+
+
+def test_retry_scenario_facts(snaps) -> None:
+    a = snaps["retry-later-release-commit"]
+    facts = a.release_tags["3.0.0"]
+    assert len([c for c in a.release_commits if c.version == "3.0.0"]) == 2
+    assert facts.newest_release_commit == facts.tag_commit == a.main_commit
+    assert len(facts.descends_from) == 2 and facts.on_main and facts.version_at_tag == "3.0.0"
+    b = snaps["retry-fix-commit"].release_tags["3.0.0"]
+    assert b.tag_commit != b.newest_release_commit and b.descends_from == (b.newest_release_commit,)
+    assert snaps["tag-off-main"].release_tags["3.0.0"].on_main is False
+    assert snaps["tag-version-mismatch"].release_tags["3.0.0"].version_at_tag == "3.0.1"
+    assert snaps["untagged-release"].release_tags["1.9.5"] .tag_commit is None
+
+
+def test_rewritten_release_tag_is_r5_only(built, snaps) -> None:
+    events = _events(built, snaps, "rewritten-release-tag")
+    assert [(e.kind, e.tag) for e in events] == [("rewritten", "v3.0.0")]
+    alone = R2().evaluate(RuleContext(snaps["rewritten-release-tag"], RUN))
+    assert [o.evidence["reason"] for o in alone] == ["not_on_main"]  # what R2 would say without R5
 
 
 def test_evidence_values(snaps) -> None:
     by = {(o.rule, o.subject): o for n in snaps for o in evaluate_all(RuleContext(snaps[n], RUN))
           if o.client in ("untagged-release", "manifest-mismatch", "no-release-chain", "version-behind")}
     r2 = by[("R2", "tag:v1.9.5")].evidence
-    assert r2 == {"version": "1.9.5", "release_commit": snaps["untagged-release"].main_commit, "tag_commit": None}
+    assert r2 == {"version": "1.9.5", "release_commit": snaps["untagged-release"].main_commit, "tag_commit": None,
+                  "reason": "missing"}
     assert by[("R3", "pin:registry_release.json")].evidence == {"mismatched_paths": ["data.json"], "count": 1}
     assert by[("R4", "pin:checksums.json")].evidence == {"mismatched_paths": ["data.json", "gone.json"], "count": 2}
     assert by[("R1", "version:missing")].evidence == {"version_main": None, "latest_tag": None, "reason": "VERSION is absent at main"}
     assert by[("R1", "version:behind")].evidence["latest_tag"] == "v1.1.0"
 
 
-def _with_release(snap, version: str, commit_date: date, tagged: bool, tag_commit: str | None = None):
+def _with_release(snap, version: str, commit_date: date, tagged: bool, tag_commit: str | None = None,
+                  on_main: bool = True, descends: bool = True, version_at_tag: str | None = None):
     rc = ReleaseCommit(version, "e" * 40, commit_date)
     tags = dict(snap.tags)
+    facts = ReleaseTag(rc.commit, None, None, (), None)
     if tagged:
         tags[f"v{version}"] = tag_commit or rc.commit
+        facts = ReleaseTag(rc.commit, tags[f"v{version}"], on_main, (rc.commit,) if descends else (),
+                           version if version_at_tag is None else version_at_tag)
     latest = max(tags, key=lambda t: tuple(int(x) for x in t[1:].split("."))) if tags else None
     return dataclasses.replace(snap, release_commits=snap.release_commits + (rc,), tags=tags, latest_tag=latest,
-                               version_main=version)
+                               version_main=version, release_tags=dict(snap.release_tags, **{version: facts}))
 
 
 def test_r2_one_day_grace(snaps) -> None:
@@ -85,10 +136,36 @@ def test_r2_one_day_grace(snaps) -> None:
     assert obs == [("R2", "tag:v1.3.0")]
 
 
-def test_r2_tag_on_wrong_commit(snaps) -> None:
-    s = _with_release(snaps["healthy"], "1.3.0", date(2026, 11, 1), tagged=True, tag_commit="f" * 40)
-    [o] = R2().evaluate(RuleContext(s, RUN))
-    assert o.evidence == {"version": "1.3.0", "release_commit": "e" * 40, "tag_commit": "f" * 40}
+@pytest.mark.parametrize(
+    "kw,reason",
+    [
+        (dict(tagged=False), "missing"),
+        (dict(tagged=True, on_main=False, descends=False, version_at_tag="9.9.9"), "not_on_main"),
+        (dict(tagged=True, descends=False, version_at_tag="9.9.9"), "not_after_release_commit"),
+        (dict(tagged=True, version_at_tag="1.3.1"), "version_mismatch"),
+        (dict(tagged=True, tag_commit="f" * 40), None),  # a later commit that descends from the release: valid
+    ],
+)
+def test_r2_conditions_first_failure_wins(snaps, kw, reason) -> None:
+    s = _with_release(snaps["healthy"], "1.3.0", date(2026, 11, 1), **kw)
+    obs = R2().evaluate(RuleContext(s, RUN))
+    if reason is None:
+        assert obs == []
+        return
+    [o] = obs
+    assert o.evidence["reason"] == reason and o.evidence["release_commit"] == "e" * 40
+    assert o.evidence["tag_commit"] == s.tags.get("v1.3.0")
+
+
+def test_r2_yields_to_r5(snaps) -> None:
+    s = _with_release(snaps["healthy"], "1.3.0", date(2026, 11, 1), tagged=True, on_main=False)
+    assert R2().evaluate(RuleContext(s, RUN))
+    for kind, current in (("rewritten", "f" * 40), ("deleted", None)):
+        events = (LedgerEvent(kind, "healthy", "v1.3.0", "e" * 40, current),)
+        rules = sorted(o.rule for o in evaluate_all(RuleContext(s, RUN, events)) if o.subject == "tag:v1.3.0")
+        assert rules == ["R5"]
+    other_client = (LedgerEvent("rewritten", "other", "v1.3.0", "e" * 40, "f" * 40),)
+    assert R2().evaluate(RuleContext(s, RUN, other_client))
 
 
 def test_r1_yields_to_r2_for_the_same_version(snaps) -> None:

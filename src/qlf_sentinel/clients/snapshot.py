@@ -56,6 +56,25 @@ class ReleaseCommit:
 
 
 @dataclass(frozen=True)
+class ReleaseTag:
+    """Facts about tag ``v<version>`` for one released version (R2's conditions b-d)."""
+
+    newest_release_commit: str
+    tag_commit: str | None
+    on_main: bool | None
+    descends_from: tuple[str, ...]
+    version_at_tag: str | None
+
+    def __post_init__(self) -> None:
+        object.__setattr__(self, "descends_from", tuple(sorted(self.descends_from)))
+
+    def to_dict(self) -> dict[str, Any]:
+        return {"newest_release_commit": self.newest_release_commit, "tag_commit": self.tag_commit,
+                "on_main": self.on_main, "descends_from": list(self.descends_from),
+                "version_at_tag": self.version_at_tag}
+
+
+@dataclass(frozen=True)
 class ContractItem:
     status: str
     detail: str
@@ -110,6 +129,7 @@ class ClientSnapshot:
     version_main: str | None
     version_latest_tag: str | None
     release_commits: tuple[ReleaseCommit, ...]
+    release_tags: Mapping[str, ReleaseTag]
     contract: Mapping[str, ContractItem]
     release_manifest: ReleaseManifest | None
     checksums: Checksums | None
@@ -120,6 +140,7 @@ class ClientSnapshot:
         object.__setattr__(self, "contract", _frozen(self.contract))
         object.__setattr__(self, "file_digests_at_tag", _frozen(self.file_digests_at_tag))
         object.__setattr__(self, "release_commits", tuple(self.release_commits))
+        object.__setattr__(self, "release_tags", _frozen(self.release_tags))
         if tuple(self.contract) != CC_ITEMS:
             raise SnapshotError("contract must hold exactly CC-1..CC-6")
         error = first_error("client-snapshot", self.to_dict())
@@ -137,6 +158,7 @@ class ClientSnapshot:
             "version_main": self.version_main,
             "version_latest_tag": self.version_latest_tag,
             "release_commits": [r.to_dict() for r in self.release_commits],
+            "release_tags": {v: rt.to_dict() for v, rt in self.release_tags.items()},
             "contract": {k: {"status": v.status, "detail": v.detail} for k, v in self.contract.items()},
             "release_manifest": self.release_manifest.to_dict() if self.release_manifest else None,
             "checksums": self.checksums.to_dict() if self.checksums else None,
@@ -165,6 +187,9 @@ class ClientSnapshot:
             release_commits=tuple(
                 ReleaseCommit(r["version"], r["commit"], date.fromisoformat(r["commit_date"])) for r in d["release_commits"]
             ),
+            release_tags={v: ReleaseTag(rt["newest_release_commit"], rt["tag_commit"], rt["on_main"],
+                                        tuple(rt["descends_from"]), rt["version_at_tag"])
+                          for v, rt in d["release_tags"].items()},
             contract={k: ContractItem(v["status"], v["detail"]) for k, v in d["contract"].items()},
             release_manifest=None if rm is None else ReleaseManifest(
                 rm["version"], tuple(FileEntry(f["path"], f["sha256"], f["bytes"]) for f in rm["files"])),

@@ -168,24 +168,6 @@
       "client": "noise-tags",
       "confidence": "confirmed",
       "evidence": {
-        "release_commit": "697128548ab19a8e324b3d5c2c205260a9865f76",
-        "tag_commit": "ea414cf362965270bf7c0c17070b2fe01ddc366b",
-        "version": "1.0.0"
-      },
-      "first_seen": "2026-11-30",
-      "issue": null,
-      "key": "56dbf39a03cbd9b6531380e70f5c9100b671295c08be5bcbdb91be57c036081e",
-      "last_seen": "2026-11-30",
-      "rule": "R2",
-      "severity": "error",
-      "state": "open",
-      "streak": 1,
-      "subject": "tag:v1.0.0"
-    },
-    {
-      "client": "noise-tags",
-      "confidence": "confirmed",
-      "evidence": {
         "current": "ea414cf362965270bf7c0c17070b2fe01ddc366b",
         "recorded": "697128548ab19a8e324b3d5c2c205260a9865f76"
       },
@@ -521,7 +503,7 @@
   },
   "sentinel_version": "0.0.0",
   "summary": {
-    "error": 6,
+    "error": 5,
     "info": 17,
     "warning": 0
   }

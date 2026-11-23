@@ -21,13 +21,32 @@ they receive. Git itself keeps no history of where a tag used to point.
   changes, the event repeats on every run until the tag is restored. The finding therefore stays
   observed instead of resolving by itself.
 
+### R2: a valid tag for every release (amended in session 2b)
+
+- For each version X with at least one release commit at least one day older than the run date, tag
+  `vX` is **valid** when all four hold:
+  1. (a) the tag exists;
+  2. (b) its peeled commit is on `main` (an ancestor of, or equal to, `main`);
+  3. (c) its peeled commit equals or descends from **at least one** release commit for X;
+  4. (d) `VERSION` read at the tag equals X.
+- R2 fires on an invalid tag. Its evidence names the first failing condition (`missing`,
+  `not_on_main`, `not_after_release_commit`, `version_mismatch`) and the newest release commit for X.
+- Retried releases are therefore valid. The session 2 reality check found two patterns: a later
+  `Release vX` commit carries the tag, or the tag sits on a fix commit made after the release commit.
+  The first definition ("the tag peels to the release commit") raised a false positive for each.
+- Ancestry is checked with `git merge-base --is-ancestor`, the only `merge-base` form the collector's
+  allowlist accepts.
+
 ### The one-day R2 grace
 
-- R2 fires when a `Release vX.Y.Z` commit has no tag `vX.Y.Z`, or the tag points to another commit, but
-  only once the commit is at least one day older than the run date.
 - `release.sh` creates the tag after it has seen CI pass on the release commit, so a scheduled run can
   land between the commit and the tag. Without the grace that window would raise an error on every
   normal release.
+
+### R2 yields to R5 (session 2b)
+
+- When R5 reports tag `vX` as rewritten or deleted in a run, R2 emits nothing for X in that run. The
+  ledger event is the root cause; a second issue for the same tag would add noise, not information.
 
 ### R1 yields to R2
 
@@ -50,5 +69,4 @@ they receive. Git itself keeps no history of where a tag used to point.
 - The ledger grows monotonically. Its size is bounded by the number of release tags ever published.
 - Correcting a deliberate rewrite needs a maintainer decision (accepting the finding). The ledger is
   never edited to make an event disappear.
-- A rewritten release tag currently raises both R5 (the rewrite) and R2 (its release commit no longer
-  matches the tag). Merging them into one issue is left to a later rule-set version.
+- A rewritten or deleted release tag raises R5 only; R2 yields to it.

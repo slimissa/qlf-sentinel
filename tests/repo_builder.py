@@ -54,6 +54,10 @@ class Repo:
         self._git("commit", "-q", "--allow-empty", "-m", message, when=when)
         return self.head()
 
+    def checkout(self, branch: str, create: bool = False) -> "Repo":
+        self._git("checkout", "-q", *(["-b"] if create else []), branch)
+        return self
+
     def head(self) -> str:
         return self._git("rev-parse", "HEAD")
 
@@ -155,6 +159,76 @@ def noise_tags(root: Path) -> Repo:
     return r
 
 
+# --- session 2b: retried releases and invalid release tags (R2's new definition) -----------------
+
+
+def retry_later_release_commit(root: Path) -> Repo:
+    """Pattern A: two `Release v3.0.0` commits; the tag is on the second one."""
+    r = Repo(root / "retry-later-release-commit")
+    r.write("VERSION", "3.0.0\n").write("data.json", {"v": 1}).commit("Release v3.0.0", "2026-11-01")
+    r.write("data.json", {"v": 2}).commit("Fix the release build", "2026-11-01")
+    r.write("data.json", {"v": 3}).commit("Release v3.0.0", "2026-11-02")
+    r.tag("v3.0.0", "2026-11-02")
+    return r
+
+
+def retry_fix_commit(root: Path) -> Repo:
+    """Pattern B: `Release v3.0.0`, two fix commits, the tag on the second fix (VERSION still 3.0.0)."""
+    r = Repo(root / "retry-fix-commit")
+    r.write("VERSION", "3.0.0\n").write("data.json", {"v": 1}).commit("Release v3.0.0", "2026-11-01")
+    r.write("data.json", {"v": 2}).commit("Fix CI job names", "2026-11-01")
+    r.write("data.json", {"v": 3}).commit("Allow one day of skew", "2026-11-02")
+    r.tag("v3.0.0", "2026-11-02")
+    return r
+
+
+def tag_off_main(root: Path) -> Repo:
+    r = Repo(root / "tag-off-main")
+    r.write("VERSION", "3.0.0\n").commit("Release v3.0.0", "2026-11-01")
+    r.checkout("side", create=True).write("side.txt", "x\n").commit("Side change", "2026-11-02")
+    r.tag("v3.0.0", "2026-11-02")
+    r.checkout("main")
+    return r
+
+
+def tag_before_release(root: Path) -> Repo:
+    r = Repo(root / "tag-before-release")
+    r.write("VERSION", "3.0.0\n").commit("Prepare v3.0.0", "2026-11-01")
+    r.tag("v3.0.0", "2026-11-01")
+    r.write("data.json", {"v": 1}).commit("Release v3.0.0", "2026-11-02")
+    return r
+
+
+def tag_version_mismatch(root: Path) -> Repo:
+    r = Repo(root / "tag-version-mismatch")
+    r.write("VERSION", "3.0.0\n").commit("Release v3.0.0", "2026-11-01")
+    r.write("VERSION", "3.0.1\n").commit("Bump VERSION too early", "2026-11-02")
+    r.tag("v3.0.0", "2026-11-02")
+    return r
+
+
+def rewritten_release_tag(root: Path) -> Repo:
+    """The ledger recorded v3.0.0 on A; the tag now points at B (off main, so R2 alone would fire)."""
+    r = Repo(root / "rewritten-release-tag")
+    r.write("VERSION", "3.0.0\n").commit("Release v3.0.0", "2026-11-01")
+    a = r.tag("v3.0.0", "2026-11-01")
+    r.checkout("side", create=True).write("side.txt", "x\n").commit("Side change", "2026-11-03")
+    r._git("tag", "-f", "v3.0.0", when="2026-11-03")
+    r.checkout("main")
+    r.recorded_ledger = {"rewritten-release-tag": {"v3.0.0": {"commit": a, "first_seen": "2026-11-01"}}}
+    return r
+
+
+RETRY_SCENARIOS = {
+    "retry-later-release-commit": retry_later_release_commit,
+    "retry-fix-commit": retry_fix_commit,
+    "tag-off-main": tag_off_main,
+    "tag-before-release": tag_before_release,
+    "tag-version-mismatch": tag_version_mismatch,
+    "rewritten-release-tag": rewritten_release_tag,
+}
+
+
 SCENARIOS = {
     "healthy": healthy,
     "untagged-release": untagged_release,
@@ -165,8 +239,9 @@ SCENARIOS = {
     "version-behind": version_behind,
     "noise-tags": noise_tags,
 }
+ALL_SCENARIOS = {**SCENARIOS, **RETRY_SCENARIOS}
 # One private client so the golden public report exercises private segregation.
-VISIBILITY = {name: ("private" if name == "version-behind" else "public") for name in SCENARIOS}
+VISIBILITY = {name: ("private" if name == "version-behind" else "public") for name in ALL_SCENARIOS}
 
 
 def sentinel_toml() -> str:

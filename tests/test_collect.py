@@ -377,4 +377,27 @@ def test_no_network_git_subcommand_named_in_src() -> None:
 
 
 def test_allowlist_is_exactly_the_binding_set() -> None:
-    assert gitmod.ALLOWED_SUBCOMMANDS == {"rev-parse", "for-each-ref", "log", "show", "cat-file", "ls-tree"}
+    assert gitmod.ALLOWED_SUBCOMMANDS == {"rev-parse", "for-each-ref", "log", "show", "cat-file", "ls-tree",
+                                          "merge-base"}
+
+
+@pytest.mark.parametrize(
+    "args",
+    [("merge-base", "a", "b"), ("merge-base", "--is-ancestor", "a"), ("merge-base", "--octopus", "a", "b"),
+     ("merge-base", "--is-ancestor", "a", "b", "c"), ("merge-base", "--is-ancestor", "--all", "b"),
+     ("merge-base", "--fork-point", "a", "b"), ("merge-base", "--is-ancestor", "", "b")],
+)
+def test_merge_base_only_as_is_ancestor(tmp_path, args) -> None:
+    with pytest.raises(GitError, match="only as: merge-base --is-ancestor"):
+        git(tmp_path, *args)
+
+
+def test_is_ancestor_exit_codes(repos) -> None:
+    r = repos["version-behind"]
+    tag = r._git("rev-parse", "refs/tags/v1.1.0^{commit}")
+    head = r.head()
+    assert gitmod.is_ancestor(r.path, tag, head) is True
+    assert gitmod.is_ancestor(r.path, head, head) is True
+    assert gitmod.is_ancestor(r.path, head, tag) is False  # exit 1: a valid "no"
+    with pytest.raises(GitError, match="failed"):
+        gitmod.is_ancestor(r.path, "0" * 40, head)  # unknown object: exit 128 is an error

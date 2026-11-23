@@ -33,6 +33,7 @@
   "main_commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
   "release_commits": [],
   "release_manifest": null,
+  "release_tags": {},
   "tags": {},
   "version_latest_tag": null,
   "version_main": null,
