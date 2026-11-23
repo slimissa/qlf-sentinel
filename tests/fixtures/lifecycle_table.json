@@ -1,0 +1,1128 @@
+{
+  "description": "Task 4 totality table: 10 prevs x 4 observations x 4 label sets. Expected values are the planner-reviewed session 1 classification with the [1b] S4>S5 change.",
+  "run_date": "2026-11-23",
+  "rule": "G1",
+  "streak_needed": 2,
+  "rows": [
+    {
+      "prev": "None",
+      "obs": "absent",
+      "labels": "none",
+      "state": null,
+      "step": "S0"
+    },
+    {
+      "prev": "None",
+      "obs": "absent",
+      "labels": "accepted",
+      "state": null,
+      "step": "S0"
+    },
+    {
+      "prev": "None",
+      "obs": "absent",
+      "labels": "snooze active",
+      "state": null,
+      "step": "S0"
+    },
+    {
+      "prev": "None",
+      "obs": "absent",
+      "labels": "snooze expired",
+      "state": null,
+      "step": "S0"
+    },
+    {
+      "prev": "None",
+      "obs": "info",
+      "labels": "none",
+      "state": "reported",
+      "step": "S1"
+    },
+    {
+      "prev": "None",
+      "obs": "info",
+      "labels": "accepted",
+      "state": "reported",
+      "step": "S1"
+    },
+    {
+      "prev": "None",
+      "obs": "info",
+      "labels": "snooze active",
+      "state": "reported",
+      "step": "S1"
+    },
+    {
+      "prev": "None",
+      "obs": "info",
+      "labels": "snooze expired",
+      "state": "reported",
+      "step": "S1"
+    },
+    {
+      "prev": "None",
+      "obs": "warning",
+      "labels": "none",
+      "state": "watching",
+      "step": "S10"
+    },
+    {
+      "prev": "None",
+      "obs": "warning",
+      "labels": "accepted",
+      "state": "watching",
+      "step": "S10"
+    },
+    {
+      "prev": "None",
+      "obs": "warning",
+      "labels": "snooze active",
+      "state": "watching",
+      "step": "S10"
+    },
+    {
+      "prev": "None",
+      "obs": "warning",
+      "labels": "snooze expired",
+      "state": "watching",
+      "step": "S10"
+    },
+    {
+      "prev": "None",
+      "obs": "error",
+      "labels": "none",
+      "state": "watching",
+      "step": "S10"
+    },
+    {
+      "prev": "None",
+      "obs": "error",
+      "labels": "accepted",
+      "state": "watching",
+      "step": "S10"
+    },
+    {
+      "prev": "None",
+      "obs": "error",
+      "labels": "snooze active",
+      "state": "watching",
+      "step": "S10"
+    },
+    {
+      "prev": "None",
+      "obs": "error",
+      "labels": "snooze expired",
+      "state": "watching",
+      "step": "S10"
+    },
+    {
+      "prev": "watching",
+      "obs": "absent",
+      "labels": "none",
+      "state": null,
+      "step": "S11"
+    },
+    {
+      "prev": "watching",
+      "obs": "absent",
+      "labels": "accepted",
+      "state": null,
+      "step": "S11"
+    },
+    {
+      "prev": "watching",
+      "obs": "absent",
+      "labels": "snooze active",
+      "state": null,
+      "step": "S11"
+    },
+    {
+      "prev": "watching",
+      "obs": "absent",
+      "labels": "snooze expired",
+      "state": null,
+      "step": "S11"
+    },
+    {
+      "prev": "watching",
+      "obs": "info",
+      "labels": "none",
+      "state": null,
+      "step": "S11"
+    },
+    {
+      "prev": "watching",
+      "obs": "info",
+      "labels": "accepted",
+      "state": null,
+      "step": "S11"
+    },
+    {
+      "prev": "watching",
+      "obs": "info",
+      "labels": "snooze active",
+      "state": null,
+      "step": "S11"
+    },
+    {
+      "prev": "watching",
+      "obs": "info",
+      "labels": "snooze expired",
+      "state": null,
+      "step": "S11"
+    },
+    {
+      "prev": "watching",
+      "obs": "warning",
+      "labels": "none",
+      "state": "open",
+      "step": "S8"
+    },
+    {
+      "prev": "watching",
+      "obs": "warning",
+      "labels": "accepted",
+      "state": "open",
+      "step": "S8"
+    },
+    {
+      "prev": "watching",
+      "obs": "warning",
+      "labels": "snooze active",
+      "state": "open",
+      "step": "S8"
+    },
+    {
+      "prev": "watching",
+      "obs": "warning",
+      "labels": "snooze expired",
+      "state": "open",
+      "step": "S8"
+    },
+    {
+      "prev": "watching",
+      "obs": "error",
+      "labels": "none",
+      "state": "open",
+      "step": "S8"
+    },
+    {
+      "prev": "watching",
+      "obs": "error",
+      "labels": "accepted",
+      "state": "open",
+      "step": "S8"
+    },
+    {
+      "prev": "watching",
+      "obs": "error",
+      "labels": "snooze active",
+      "state": "open",
+      "step": "S8"
+    },
+    {
+      "prev": "watching",
+      "obs": "error",
+      "labels": "snooze expired",
+      "state": "open",
+      "step": "S8"
+    },
+    {
+      "prev": "open",
+      "obs": "absent",
+      "labels": "none",
+      "state": "resolved",
+      "step": "S12"
+    },
+    {
+      "prev": "open",
+      "obs": "absent",
+      "labels": "accepted",
+      "state": "resolved",
+      "step": "S12"
+    },
+    {
+      "prev": "open",
+      "obs": "absent",
+      "labels": "snooze active",
+      "state": "resolved",
+      "step": "S12"
+    },
+    {
+      "prev": "open",
+      "obs": "absent",
+      "labels": "snooze expired",
+      "state": "resolved",
+      "step": "S12"
+    },
+    {
+      "prev": "open",
+      "obs": "info",
+      "labels": "none",
+      "state": "resolved",
+      "step": "S12"
+    },
+    {
+      "prev": "open",
+      "obs": "info",
+      "labels": "accepted",
+      "state": "resolved",
+      "step": "S12"
+    },
+    {
+      "prev": "open",
+      "obs": "info",
+      "labels": "snooze active",
+      "state": "resolved",
+      "step": "S12"
+    },
+    {
+      "prev": "open",
+      "obs": "info",
+      "labels": "snooze expired",
+      "state": "resolved",
+      "step": "S12"
+    },
+    {
+      "prev": "open",
+      "obs": "warning",
+      "labels": "none",
+      "state": "open",
+      "step": "S6"
+    },
+    {
+      "prev": "open",
+      "obs": "warning",
+      "labels": "accepted",
+      "state": "accepted",
+      "step": "S3"
+    },
+    {
+      "prev": "open",
+      "obs": "warning",
+      "labels": "snooze active",
+      "state": "snoozed",
+      "step": "S5"
+    },
+    {
+      "prev": "open",
+      "obs": "warning",
+      "labels": "snooze expired",
+      "state": "open",
+      "step": "S6"
+    },
+    {
+      "prev": "open",
+      "obs": "error",
+      "labels": "none",
+      "state": "escalated",
+      "step": "S6"
+    },
+    {
+      "prev": "open",
+      "obs": "error",
+      "labels": "accepted",
+      "state": "accepted",
+      "step": "S3"
+    },
+    {
+      "prev": "open",
+      "obs": "error",
+      "labels": "snooze active",
+      "state": "snoozed",
+      "step": "S5"
+    },
+    {
+      "prev": "open",
+      "obs": "error",
+      "labels": "snooze expired",
+      "state": "escalated",
+      "step": "S6"
+    },
+    {
+      "prev": "escalated",
+      "obs": "absent",
+      "labels": "none",
+      "state": "resolved",
+      "step": "S12"
+    },
+    {
+      "prev": "escalated",
+      "obs": "absent",
+      "labels": "accepted",
+      "state": "resolved",
+      "step": "S12"
+    },
+    {
+      "prev": "escalated",
+      "obs": "absent",
+      "labels": "snooze active",
+      "state": "resolved",
+      "step": "S12"
+    },
+    {
+      "prev": "escalated",
+      "obs": "absent",
+      "labels": "snooze expired",
+      "state": "resolved",
+      "step": "S12"
+    },
+    {
+      "prev": "escalated",
+      "obs": "info",
+      "labels": "none",
+      "state": "resolved",
+      "step": "S12"
+    },
+    {
+      "prev": "escalated",
+      "obs": "info",
+      "labels": "accepted",
+      "state": "resolved",
+      "step": "S12"
+    },
+    {
+      "prev": "escalated",
+      "obs": "info",
+      "labels": "snooze active",
+      "state": "resolved",
+      "step": "S12"
+    },
+    {
+      "prev": "escalated",
+      "obs": "info",
+      "labels": "snooze expired",
+      "state": "resolved",
+      "step": "S12"
+    },
+    {
+      "prev": "escalated",
+      "obs": "warning",
+      "labels": "none",
+      "state": "escalated",
+      "step": "S7"
+    },
+    {
+      "prev": "escalated",
+      "obs": "warning",
+      "labels": "accepted",
+      "state": "accepted",
+      "step": "S3"
+    },
+    {
+      "prev": "escalated",
+      "obs": "warning",
+      "labels": "snooze active",
+      "state": "snoozed",
+      "step": "S5"
+    },
+    {
+      "prev": "escalated",
+      "obs": "warning",
+      "labels": "snooze expired",
+      "state": "escalated",
+      "step": "S7"
+    },
+    {
+      "prev": "escalated",
+      "obs": "error",
+      "labels": "none",
+      "state": "escalated",
+      "step": "S7"
+    },
+    {
+      "prev": "escalated",
+      "obs": "error",
+      "labels": "accepted",
+      "state": "accepted",
+      "step": "S3"
+    },
+    {
+      "prev": "escalated",
+      "obs": "error",
+      "labels": "snooze active",
+      "state": "snoozed",
+      "step": "S5"
+    },
+    {
+      "prev": "escalated",
+      "obs": "error",
+      "labels": "snooze expired",
+      "state": "escalated",
+      "step": "S7"
+    },
+    {
+      "prev": "snoozed(open)",
+      "obs": "absent",
+      "labels": "none",
+      "state": "resolved",
+      "step": "S12"
+    },
+    {
+      "prev": "snoozed(open)",
+      "obs": "absent",
+      "labels": "accepted",
+      "state": "resolved",
+      "step": "S12"
+    },
+    {
+      "prev": "snoozed(open)",
+      "obs": "absent",
+      "labels": "snooze active",
+      "state": "resolved",
+      "step": "S12"
+    },
+    {
+      "prev": "snoozed(open)",
+      "obs": "absent",
+      "labels": "snooze expired",
+      "state": "resolved",
+      "step": "S12"
+    },
+    {
+      "prev": "snoozed(open)",
+      "obs": "info",
+      "labels": "none",
+      "state": "resolved",
+      "step": "S12"
+    },
+    {
+      "prev": "snoozed(open)",
+      "obs": "info",
+      "labels": "accepted",
+      "state": "resolved",
+      "step": "S12"
+    },
+    {
+      "prev": "snoozed(open)",
+      "obs": "info",
+      "labels": "snooze active",
+      "state": "resolved",
+      "step": "S12"
+    },
+    {
+      "prev": "snoozed(open)",
+      "obs": "info",
+      "labels": "snooze expired",
+      "state": "resolved",
+      "step": "S12"
+    },
+    {
+      "prev": "snoozed(open)",
+      "obs": "warning",
+      "labels": "none",
+      "state": "open",
+      "step": "S5>S6"
+    },
+    {
+      "prev": "snoozed(open)",
+      "obs": "warning",
+      "labels": "accepted",
+      "state": "accepted",
+      "step": "S3"
+    },
+    {
+      "prev": "snoozed(open)",
+      "obs": "warning",
+      "labels": "snooze active",
+      "state": "snoozed",
+      "step": "S5"
+    },
+    {
+      "prev": "snoozed(open)",
+      "obs": "warning",
+      "labels": "snooze expired",
+      "state": "open",
+      "step": "S5>S6"
+    },
+    {
+      "prev": "snoozed(open)",
+      "obs": "error",
+      "labels": "none",
+      "state": "escalated",
+      "step": "S5>S6"
+    },
+    {
+      "prev": "snoozed(open)",
+      "obs": "error",
+      "labels": "accepted",
+      "state": "accepted",
+      "step": "S3"
+    },
+    {
+      "prev": "snoozed(open)",
+      "obs": "error",
+      "labels": "snooze active",
+      "state": "snoozed",
+      "step": "S5"
+    },
+    {
+      "prev": "snoozed(open)",
+      "obs": "error",
+      "labels": "snooze expired",
+      "state": "escalated",
+      "step": "S5>S6"
+    },
+    {
+      "prev": "snoozed(escalated)",
+      "obs": "absent",
+      "labels": "none",
+      "state": "resolved",
+      "step": "S12"
+    },
+    {
+      "prev": "snoozed(escalated)",
+      "obs": "absent",
+      "labels": "accepted",
+      "state": "resolved",
+      "step": "S12"
+    },
+    {
+      "prev": "snoozed(escalated)",
+      "obs": "absent",
+      "labels": "snooze active",
+      "state": "resolved",
+      "step": "S12"
+    },
+    {
+      "prev": "snoozed(escalated)",
+      "obs": "absent",
+      "labels": "snooze expired",
+      "state": "resolved",
+      "step": "S12"
+    },
+    {
+      "prev": "snoozed(escalated)",
+      "obs": "info",
+      "labels": "none",
+      "state": "resolved",
+      "step": "S12"
+    },
+    {
+      "prev": "snoozed(escalated)",
+      "obs": "info",
+      "labels": "accepted",
+      "state": "resolved",
+      "step": "S12"
+    },
+    {
+      "prev": "snoozed(escalated)",
+      "obs": "info",
+      "labels": "snooze active",
+      "state": "resolved",
+      "step": "S12"
+    },
+    {
+      "prev": "snoozed(escalated)",
+      "obs": "info",
+      "labels": "snooze expired",
+      "state": "resolved",
+      "step": "S12"
+    },
+    {
+      "prev": "snoozed(escalated)",
+      "obs": "warning",
+      "labels": "none",
+      "state": "escalated",
+      "step": "S5>S7"
+    },
+    {
+      "prev": "snoozed(escalated)",
+      "obs": "warning",
+      "labels": "accepted",
+      "state": "accepted",
+      "step": "S3"
+    },
+    {
+      "prev": "snoozed(escalated)",
+      "obs": "warning",
+      "labels": "snooze active",
+      "state": "snoozed",
+      "step": "S5"
+    },
+    {
+      "prev": "snoozed(escalated)",
+      "obs": "warning",
+      "labels": "snooze expired",
+      "state": "escalated",
+      "step": "S5>S7"
+    },
+    {
+      "prev": "snoozed(escalated)",
+      "obs": "error",
+      "labels": "none",
+      "state": "escalated",
+      "step": "S5>S7"
+    },
+    {
+      "prev": "snoozed(escalated)",
+      "obs": "error",
+      "labels": "accepted",
+      "state": "accepted",
+      "step": "S3"
+    },
+    {
+      "prev": "snoozed(escalated)",
+      "obs": "error",
+      "labels": "snooze active",
+      "state": "snoozed",
+      "step": "S5"
+    },
+    {
+      "prev": "snoozed(escalated)",
+      "obs": "error",
+      "labels": "snooze expired",
+      "state": "escalated",
+      "step": "S5>S7"
+    },
+    {
+      "prev": "accepted",
+      "obs": "absent",
+      "labels": "none",
+      "state": "resolved",
+      "step": "S12"
+    },
+    {
+      "prev": "accepted",
+      "obs": "absent",
+      "labels": "accepted",
+      "state": "resolved",
+      "step": "S12"
+    },
+    {
+      "prev": "accepted",
+      "obs": "absent",
+      "labels": "snooze active",
+      "state": "resolved",
+      "step": "S12"
+    },
+    {
+      "prev": "accepted",
+      "obs": "absent",
+      "labels": "snooze expired",
+      "state": "resolved",
+      "step": "S12"
+    },
+    {
+      "prev": "accepted",
+      "obs": "info",
+      "labels": "none",
+      "state": "resolved",
+      "step": "S12"
+    },
+    {
+      "prev": "accepted",
+      "obs": "info",
+      "labels": "accepted",
+      "state": "resolved",
+      "step": "S12"
+    },
+    {
+      "prev": "accepted",
+      "obs": "info",
+      "labels": "snooze active",
+      "state": "resolved",
+      "step": "S12"
+    },
+    {
+      "prev": "accepted",
+      "obs": "info",
+      "labels": "snooze expired",
+      "state": "resolved",
+      "step": "S12"
+    },
+    {
+      "prev": "accepted",
+      "obs": "warning",
+      "labels": "none",
+      "state": "open",
+      "step": "S4"
+    },
+    {
+      "prev": "accepted",
+      "obs": "warning",
+      "labels": "accepted",
+      "state": "accepted",
+      "step": "S3"
+    },
+    {
+      "prev": "accepted",
+      "obs": "warning",
+      "labels": "snooze active",
+      "state": "snoozed",
+      "step": "S4>S5"
+    },
+    {
+      "prev": "accepted",
+      "obs": "warning",
+      "labels": "snooze expired",
+      "state": "open",
+      "step": "S4"
+    },
+    {
+      "prev": "accepted",
+      "obs": "error",
+      "labels": "none",
+      "state": "open",
+      "step": "S4"
+    },
+    {
+      "prev": "accepted",
+      "obs": "error",
+      "labels": "accepted",
+      "state": "accepted",
+      "step": "S3"
+    },
+    {
+      "prev": "accepted",
+      "obs": "error",
+      "labels": "snooze active",
+      "state": "snoozed",
+      "step": "S4>S5"
+    },
+    {
+      "prev": "accepted",
+      "obs": "error",
+      "labels": "snooze expired",
+      "state": "open",
+      "step": "S4"
+    },
+    {
+      "prev": "resolved(in)",
+      "obs": "absent",
+      "labels": "none",
+      "state": "resolved",
+      "step": "S13"
+    },
+    {
+      "prev": "resolved(in)",
+      "obs": "absent",
+      "labels": "accepted",
+      "state": "resolved",
+      "step": "S13"
+    },
+    {
+      "prev": "resolved(in)",
+      "obs": "absent",
+      "labels": "snooze active",
+      "state": "resolved",
+      "step": "S13"
+    },
+    {
+      "prev": "resolved(in)",
+      "obs": "absent",
+      "labels": "snooze expired",
+      "state": "resolved",
+      "step": "S13"
+    },
+    {
+      "prev": "resolved(in)",
+      "obs": "info",
+      "labels": "none",
+      "state": "resolved",
+      "step": "S13"
+    },
+    {
+      "prev": "resolved(in)",
+      "obs": "info",
+      "labels": "accepted",
+      "state": "resolved",
+      "step": "S13"
+    },
+    {
+      "prev": "resolved(in)",
+      "obs": "info",
+      "labels": "snooze active",
+      "state": "resolved",
+      "step": "S13"
+    },
+    {
+      "prev": "resolved(in)",
+      "obs": "info",
+      "labels": "snooze expired",
+      "state": "resolved",
+      "step": "S13"
+    },
+    {
+      "prev": "resolved(in)",
+      "obs": "warning",
+      "labels": "none",
+      "state": "open",
+      "step": "S9"
+    },
+    {
+      "prev": "resolved(in)",
+      "obs": "warning",
+      "labels": "accepted",
+      "state": "open",
+      "step": "S9"
+    },
+    {
+      "prev": "resolved(in)",
+      "obs": "warning",
+      "labels": "snooze active",
+      "state": "open",
+      "step": "S9"
+    },
+    {
+      "prev": "resolved(in)",
+      "obs": "warning",
+      "labels": "snooze expired",
+      "state": "open",
+      "step": "S9"
+    },
+    {
+      "prev": "resolved(in)",
+      "obs": "error",
+      "labels": "none",
+      "state": "open",
+      "step": "S9"
+    },
+    {
+      "prev": "resolved(in)",
+      "obs": "error",
+      "labels": "accepted",
+      "state": "open",
+      "step": "S9"
+    },
+    {
+      "prev": "resolved(in)",
+      "obs": "error",
+      "labels": "snooze active",
+      "state": "open",
+      "step": "S9"
+    },
+    {
+      "prev": "resolved(in)",
+      "obs": "error",
+      "labels": "snooze expired",
+      "state": "open",
+      "step": "S9"
+    },
+    {
+      "prev": "resolved(out)",
+      "obs": "absent",
+      "labels": "none",
+      "state": null,
+      "step": "S13"
+    },
+    {
+      "prev": "resolved(out)",
+      "obs": "absent",
+      "labels": "accepted",
+      "state": null,
+      "step": "S13"
+    },
+    {
+      "prev": "resolved(out)",
+      "obs": "absent",
+      "labels": "snooze active",
+      "state": null,
+      "step": "S13"
+    },
+    {
+      "prev": "resolved(out)",
+      "obs": "absent",
+      "labels": "snooze expired",
+      "state": null,
+      "step": "S13"
+    },
+    {
+      "prev": "resolved(out)",
+      "obs": "info",
+      "labels": "none",
+      "state": null,
+      "step": "S13"
+    },
+    {
+      "prev": "resolved(out)",
+      "obs": "info",
+      "labels": "accepted",
+      "state": null,
+      "step": "S13"
+    },
+    {
+      "prev": "resolved(out)",
+      "obs": "info",
+      "labels": "snooze active",
+      "state": null,
+      "step": "S13"
+    },
+    {
+      "prev": "resolved(out)",
+      "obs": "info",
+      "labels": "snooze expired",
+      "state": null,
+      "step": "S13"
+    },
+    {
+      "prev": "resolved(out)",
+      "obs": "warning",
+      "labels": "none",
+      "state": "watching",
+      "step": "S9"
+    },
+    {
+      "prev": "resolved(out)",
+      "obs": "warning",
+      "labels": "accepted",
+      "state": "watching",
+      "step": "S9"
+    },
+    {
+      "prev": "resolved(out)",
+      "obs": "warning",
+      "labels": "snooze active",
+      "state": "watching",
+      "step": "S9"
+    },
+    {
+      "prev": "resolved(out)",
+      "obs": "warning",
+      "labels": "snooze expired",
+      "state": "watching",
+      "step": "S9"
+    },
+    {
+      "prev": "resolved(out)",
+      "obs": "error",
+      "labels": "none",
+      "state": "watching",
+      "step": "S9"
+    },
+    {
+      "prev": "resolved(out)",
+      "obs": "error",
+      "labels": "accepted",
+      "state": "watching",
+      "step": "S9"
+    },
+    {
+      "prev": "resolved(out)",
+      "obs": "error",
+      "labels": "snooze active",
+      "state": "watching",
+      "step": "S9"
+    },
+    {
+      "prev": "resolved(out)",
+      "obs": "error",
+      "labels": "snooze expired",
+      "state": "watching",
+      "step": "S9"
+    },
+    {
+      "prev": "reported",
+      "obs": "absent",
+      "labels": "none",
+      "state": null,
+      "step": "S1"
+    },
+    {
+      "prev": "reported",
+      "obs": "absent",
+      "labels": "accepted",
+      "state": null,
+      "step": "S1"
+    },
+    {
+      "prev": "reported",
+      "obs": "absent",
+      "labels": "snooze active",
+      "state": null,
+      "step": "S1"
+    },
+    {
+      "prev": "reported",
+      "obs": "absent",
+      "labels": "snooze expired",
+      "state": null,
+      "step": "S1"
+    },
+    {
+      "prev": "reported",
+      "obs": "info",
+      "labels": "none",
+      "state": "reported",
+      "step": "S1"
+    },
+    {
+      "prev": "reported",
+      "obs": "info",
+      "labels": "accepted",
+      "state": "reported",
+      "step": "S1"
+    },
+    {
+      "prev": "reported",
+      "obs": "info",
+      "labels": "snooze active",
+      "state": "reported",
+      "step": "S1"
+    },
+    {
+      "prev": "reported",
+      "obs": "info",
+      "labels": "snooze expired",
+      "state": "reported",
+      "step": "S1"
+    },
+    {
+      "prev": "reported",
+      "obs": "warning",
+      "labels": "none",
+      "state": "watching",
+      "step": "S2"
+    },
+    {
+      "prev": "reported",
+      "obs": "warning",
+      "labels": "accepted",
+      "state": "watching",
+      "step": "S2"
+    },
+    {
+      "prev": "reported",
+      "obs": "warning",
+      "labels": "snooze active",
+      "state": "watching",
+      "step": "S2"
+    },
+    {
+      "prev": "reported",
+      "obs": "warning",
+      "labels": "snooze expired",
+      "state": "watching",
+      "step": "S2"
+    },
+    {
+      "prev": "reported",
+      "obs": "error",
+      "labels": "none",
+      "state": "watching",
+      "step": "S2"
+    },
+    {
+      "prev": "reported",
+      "obs": "error",
+      "labels": "accepted",
+      "state": "watching",
+      "step": "S2"
+    },
+    {
+      "prev": "reported",
+      "obs": "error",
+      "labels": "snooze active",
+      "state": "watching",
+      "step": "S2"
+    },
+    {
+      "prev": "reported",
+      "obs": "error",
+      "labels": "snooze expired",
+      "state": "watching",
+      "step": "S2"
+    }
+  ]
+}
