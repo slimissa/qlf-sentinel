@@ -1,0 +1,528 @@
+{
+  "clients": [
+    {
+      "contract": {
+        "CC-1": false,
+        "CC-2": true,
+        "CC-3": true,
+        "CC-4": false,
+        "CC-5": true,
+        "CC-6": true
+      },
+      "main_commit": "bb1123b0a7fbf21279d152688d9f5823a934a738",
+      "registry": "annotated-tags",
+      "tag": "v1.0.0",
+      "tag_commit": "bb1123b0a7fbf21279d152688d9f5823a934a738",
+      "visibility": "public"
+    },
+    {
+      "contract": {
+        "CC-1": true,
+        "CC-2": true,
+        "CC-3": true,
+        "CC-4": false,
+        "CC-5": true,
+        "CC-6": true
+      },
+      "main_commit": "0894ea89e78f9a99be545cdafa72fbb8380ee7c8",
+      "registry": "healthy",
+      "tag": "v1.2.0",
+      "tag_commit": "0894ea89e78f9a99be545cdafa72fbb8380ee7c8",
+      "visibility": "public"
+    },
+    {
+      "contract": {
+        "CC-1": false,
+        "CC-2": true,
+        "CC-3": false,
+        "CC-4": false,
+        "CC-5": true,
+        "CC-6": true
+      },
+      "main_commit": "1f6cd720fc22bcc728c8b5eae8ed4108db2ceda6",
+      "registry": "in-progress",
+      "tag": "v2.0.0",
+      "tag_commit": "48d820021bca60ecf1eca521eb60ffe254dd6be3",
+      "visibility": "public"
+    },
+    {
+      "contract": {
+        "CC-1": true,
+        "CC-2": true,
+        "CC-3": false,
+        "CC-4": false,
+        "CC-5": true,
+        "CC-6": true
+      },
+      "main_commit": "4dcae1e12395451118eec7bd210953915e74d0f6",
+      "registry": "manifest-mismatch",
+      "tag": "v3.0.0",
+      "tag_commit": "4dcae1e12395451118eec7bd210953915e74d0f6",
+      "visibility": "public"
+    },
+    {
+      "contract": {
+        "CC-1": false,
+        "CC-2": true,
+        "CC-3": false,
+        "CC-4": false,
+        "CC-5": true,
+        "CC-6": true
+      },
+      "main_commit": "1f968a27cc992676be2ccd5730f32fd45c0961be",
+      "registry": "no-release-chain",
+      "tag": null,
+      "tag_commit": null,
+      "visibility": "public"
+    },
+    {
+      "contract": {
+        "CC-1": false,
+        "CC-2": true,
+        "CC-3": false,
+        "CC-4": false,
+        "CC-5": true,
+        "CC-6": true
+      },
+      "main_commit": "ea414cf362965270bf7c0c17070b2fe01ddc366b",
+      "registry": "noise-tags",
+      "tag": "v1.0.0",
+      "tag_commit": "ea414cf362965270bf7c0c17070b2fe01ddc366b",
+      "visibility": "public"
+    },
+    {
+      "contract": {
+        "CC-1": false,
+        "CC-2": true,
+        "CC-3": false,
+        "CC-4": false,
+        "CC-5": true,
+        "CC-6": true
+      },
+      "main_commit": "a3142e00bf0620442f197652b6fcdaaa78e7218d",
+      "registry": "untagged-release",
+      "tag": "v1.9.5",
+      "tag_commit": "a3142e00bf0620442f197652b6fcdaaa78e7218d",
+      "visibility": "public"
+    }
+  ],
+  "findings": [
+    {
+      "client": "manifest-mismatch",
+      "confidence": "confirmed",
+      "evidence": {
+        "count": 1,
+        "mismatched_paths": [
+          "data.json"
+        ]
+      },
+      "first_seen": "2026-11-23",
+      "issue": null,
+      "key": "1e0968d094e86bb5d2a6b5a7a978686cb61bfbfdc1e9f0abdbf54f5f90858484",
+      "last_seen": "2026-11-30",
+      "rule": "R3",
+      "severity": "error",
+      "state": "open",
+      "streak": 2,
+      "subject": "pin:registry_release.json"
+    },
+    {
+      "client": "manifest-mismatch",
+      "confidence": "confirmed",
+      "evidence": {
+        "count": 2,
+        "mismatched_paths": [
+          "data.json",
+          "gone.json"
+        ]
+      },
+      "first_seen": "2026-11-23",
+      "issue": null,
+      "key": "b51fe3d6d71d5d36a53b967357e3782e13eb5ef9779f2d375edb99609d46510a",
+      "last_seen": "2026-11-30",
+      "rule": "R4",
+      "severity": "error",
+      "state": "open",
+      "streak": 2,
+      "subject": "pin:checksums.json"
+    },
+    {
+      "client": "no-release-chain",
+      "confidence": "confirmed",
+      "evidence": {
+        "latest_tag": null,
+        "reason": "VERSION is absent at main",
+        "version_main": null
+      },
+      "first_seen": "2026-11-23",
+      "issue": null,
+      "key": "d86cd82d43fba0222ef2745911d92be859fd6fe8ec14bb9d159f95d342665094",
+      "last_seen": "2026-11-30",
+      "rule": "R1",
+      "severity": "error",
+      "state": "open",
+      "streak": 2,
+      "subject": "version:missing"
+    },
+    {
+      "client": "noise-tags",
+      "confidence": "confirmed",
+      "evidence": {
+        "release_commit": "697128548ab19a8e324b3d5c2c205260a9865f76",
+        "tag_commit": "ea414cf362965270bf7c0c17070b2fe01ddc366b",
+        "version": "1.0.0"
+      },
+      "first_seen": "2026-11-30",
+      "issue": null,
+      "key": "56dbf39a03cbd9b6531380e70f5c9100b671295c08be5bcbdb91be57c036081e",
+      "last_seen": "2026-11-30",
+      "rule": "R2",
+      "severity": "error",
+      "state": "open",
+      "streak": 1,
+      "subject": "tag:v1.0.0"
+    },
+    {
+      "client": "noise-tags",
+      "confidence": "confirmed",
+      "evidence": {
+        "current": "ea414cf362965270bf7c0c17070b2fe01ddc366b",
+        "recorded": "697128548ab19a8e324b3d5c2c205260a9865f76"
+      },
+      "first_seen": "2026-11-30",
+      "issue": null,
+      "key": "193f207c5407f84c89ca9cb65b8e8e5e42c8ad867722a0d026e55bdbeaf90b53",
+      "last_seen": "2026-11-30",
+      "rule": "R5",
+      "severity": "error",
+      "state": "open",
+      "streak": 1,
+      "subject": "tag:v1.0.0"
+    },
+    {
+      "client": "untagged-release",
+      "confidence": "confirmed",
+      "evidence": {},
+      "first_seen": "2026-11-23",
+      "issue": null,
+      "key": "d83e7798db872ccc4e8a171c6181e56f0cab91db4c460d875fc832e059ef1917",
+      "last_seen": "2026-11-23",
+      "rule": "R2",
+      "severity": "error",
+      "state": "open",
+      "streak": 0,
+      "subject": "tag:v1.9.5"
+    },
+    {
+      "client": "annotated-tags",
+      "confidence": "confirmed",
+      "evidence": {
+        "detail": "registry_release.json not found at v1.0.0",
+        "item": "CC-1"
+      },
+      "first_seen": "2026-11-23",
+      "issue": null,
+      "key": "f64b2e76cc69f4a944d9b108b9b551bccee90a6a2772bb9522e7b3b7cd1d2e81",
+      "last_seen": "2026-11-30",
+      "rule": "C1",
+      "severity": "info",
+      "state": "reported",
+      "streak": 2,
+      "subject": "contract:CC-1"
+    },
+    {
+      "client": "annotated-tags",
+      "confidence": "confirmed",
+      "evidence": {
+        "detail": "tools/sentinel_sources.json not found at v1.0.0",
+        "item": "CC-4"
+      },
+      "first_seen": "2026-11-23",
+      "issue": null,
+      "key": "656c19af0c79a5fc9a379b6fc38d8b32a66c52d6d5f3f6f2a2da142384533d09",
+      "last_seen": "2026-11-30",
+      "rule": "C1",
+      "severity": "info",
+      "state": "reported",
+      "streak": 2,
+      "subject": "contract:CC-4"
+    },
+    {
+      "client": "healthy",
+      "confidence": "confirmed",
+      "evidence": {
+        "detail": "tools/sentinel_sources.json not found at v1.2.0",
+        "item": "CC-4"
+      },
+      "first_seen": "2026-11-23",
+      "issue": null,
+      "key": "38ca8948fe7113f0d5f542b75cf8acc7c70149b385259f5bd98693511126d9f9",
+      "last_seen": "2026-11-30",
+      "rule": "C1",
+      "severity": "info",
+      "state": "reported",
+      "streak": 2,
+      "subject": "contract:CC-4"
+    },
+    {
+      "client": "in-progress",
+      "confidence": "confirmed",
+      "evidence": {
+        "detail": "registry_release.json not found at v2.0.0",
+        "item": "CC-1"
+      },
+      "first_seen": "2026-11-23",
+      "issue": null,
+      "key": "ea3de40654c0612b6106035fc38fd3847b6426b416acae97c3a85ea4201e4ced",
+      "last_seen": "2026-11-30",
+      "rule": "C1",
+      "severity": "info",
+      "state": "reported",
+      "streak": 2,
+      "subject": "contract:CC-1"
+    },
+    {
+      "client": "in-progress",
+      "confidence": "confirmed",
+      "evidence": {
+        "detail": "tools/sentinel_gates.json not found at v2.0.0",
+        "item": "CC-3"
+      },
+      "first_seen": "2026-11-23",
+      "issue": null,
+      "key": "1cf547250bf8e7d27abb7914683535f64a9e1d488c08e94a0f898e0eb8fb6473",
+      "last_seen": "2026-11-30",
+      "rule": "C1",
+      "severity": "info",
+      "state": "reported",
+      "streak": 2,
+      "subject": "contract:CC-3"
+    },
+    {
+      "client": "in-progress",
+      "confidence": "confirmed",
+      "evidence": {
+        "detail": "tools/sentinel_sources.json not found at v2.0.0",
+        "item": "CC-4"
+      },
+      "first_seen": "2026-11-23",
+      "issue": null,
+      "key": "0ddbfde05a8ef400ed4b56bb300ee29ff9f1623940556027372d986bafe10038",
+      "last_seen": "2026-11-30",
+      "rule": "C1",
+      "severity": "info",
+      "state": "reported",
+      "streak": 2,
+      "subject": "contract:CC-4"
+    },
+    {
+      "client": "manifest-mismatch",
+      "confidence": "confirmed",
+      "evidence": {
+        "detail": "tools/sentinel_gates.json not found at v3.0.0",
+        "item": "CC-3"
+      },
+      "first_seen": "2026-11-23",
+      "issue": null,
+      "key": "f5cce6ae79aede8a8fc39eb12f9e9b0a3eb4573c6c1252dd147467c8db14e46c",
+      "last_seen": "2026-11-30",
+      "rule": "C1",
+      "severity": "info",
+      "state": "reported",
+      "streak": 2,
+      "subject": "contract:CC-3"
+    },
+    {
+      "client": "manifest-mismatch",
+      "confidence": "confirmed",
+      "evidence": {
+        "detail": "tools/sentinel_sources.json not found at v3.0.0",
+        "item": "CC-4"
+      },
+      "first_seen": "2026-11-23",
+      "issue": null,
+      "key": "1db781092806fc07d24908eec4f0fb1a1f5aef14656ba01401a5d4ac5e95ab02",
+      "last_seen": "2026-11-30",
+      "rule": "C1",
+      "severity": "info",
+      "state": "reported",
+      "streak": 2,
+      "subject": "contract:CC-4"
+    },
+    {
+      "client": "no-release-chain",
+      "confidence": "confirmed",
+      "evidence": {
+        "detail": "no release tag: the manifest version cannot be checked",
+        "item": "CC-1"
+      },
+      "first_seen": "2026-11-23",
+      "issue": null,
+      "key": "2ffccf810f8ecaf24405831d11c2662e12528e526c5dfc004d3bd2e0c36001d0",
+      "last_seen": "2026-11-30",
+      "rule": "C1",
+      "severity": "info",
+      "state": "reported",
+      "streak": 2,
+      "subject": "contract:CC-1"
+    },
+    {
+      "client": "no-release-chain",
+      "confidence": "confirmed",
+      "evidence": {
+        "detail": "tools/sentinel_gates.json not found at main (no release tag)",
+        "item": "CC-3"
+      },
+      "first_seen": "2026-11-23",
+      "issue": null,
+      "key": "c6938eb22bcf8f4f121971e4c9b4972ff3bfe4750179756395fe0ce88e3d87ca",
+      "last_seen": "2026-11-30",
+      "rule": "C1",
+      "severity": "info",
+      "state": "reported",
+      "streak": 2,
+      "subject": "contract:CC-3"
+    },
+    {
+      "client": "no-release-chain",
+      "confidence": "confirmed",
+      "evidence": {
+        "detail": "tools/sentinel_sources.json not found at main (no release tag)",
+        "item": "CC-4"
+      },
+      "first_seen": "2026-11-23",
+      "issue": null,
+      "key": "d17d5070ed2008e04d463767e203f00badb626c534d6c1155bb3f6ba524bc496",
+      "last_seen": "2026-11-30",
+      "rule": "C1",
+      "severity": "info",
+      "state": "reported",
+      "streak": 2,
+      "subject": "contract:CC-4"
+    },
+    {
+      "client": "noise-tags",
+      "confidence": "confirmed",
+      "evidence": {
+        "detail": "registry_release.json not found at v1.0.0",
+        "item": "CC-1"
+      },
+      "first_seen": "2026-11-23",
+      "issue": null,
+      "key": "30ef6215d69357b988d8ff9168f472fa34fbeac41e33af35b4fbfd23ff90c4f9",
+      "last_seen": "2026-11-30",
+      "rule": "C1",
+      "severity": "info",
+      "state": "reported",
+      "streak": 2,
+      "subject": "contract:CC-1"
+    },
+    {
+      "client": "noise-tags",
+      "confidence": "confirmed",
+      "evidence": {
+        "detail": "tools/sentinel_gates.json not found at v1.0.0",
+        "item": "CC-3"
+      },
+      "first_seen": "2026-11-23",
+      "issue": null,
+      "key": "fbf326abad32dadaac4030871b761739efc7c41c7157a5035e201252534956ed",
+      "last_seen": "2026-11-30",
+      "rule": "C1",
+      "severity": "info",
+      "state": "reported",
+      "streak": 2,
+      "subject": "contract:CC-3"
+    },
+    {
+      "client": "noise-tags",
+      "confidence": "confirmed",
+      "evidence": {
+        "detail": "tools/sentinel_sources.json not found at v1.0.0",
+        "item": "CC-4"
+      },
+      "first_seen": "2026-11-23",
+      "issue": null,
+      "key": "4767783c7a26a5212bfd328c0e87e138fe4781597da8d166280ee6eeedd54fdd",
+      "last_seen": "2026-11-30",
+      "rule": "C1",
+      "severity": "info",
+      "state": "reported",
+      "streak": 2,
+      "subject": "contract:CC-4"
+    },
+    {
+      "client": "untagged-release",
+      "confidence": "confirmed",
+      "evidence": {
+        "detail": "registry_release.json not found at v1.9.5",
+        "item": "CC-1"
+      },
+      "first_seen": "2026-11-23",
+      "issue": null,
+      "key": "9a0d0e62b0415c851556ee216931679d8d1a10a9056a6321ef8fbca6c6ee558f",
+      "last_seen": "2026-11-30",
+      "rule": "C1",
+      "severity": "info",
+      "state": "reported",
+      "streak": 2,
+      "subject": "contract:CC-1"
+    },
+    {
+      "client": "untagged-release",
+      "confidence": "confirmed",
+      "evidence": {
+        "detail": "tools/sentinel_gates.json not found at v1.9.5",
+        "item": "CC-3"
+      },
+      "first_seen": "2026-11-23",
+      "issue": null,
+      "key": "df20aedb6bc210bd0dc00a9455c2a58293cdf346ee745b97baaa3e0b3d1e89e3",
+      "last_seen": "2026-11-30",
+      "rule": "C1",
+      "severity": "info",
+      "state": "reported",
+      "streak": 2,
+      "subject": "contract:CC-3"
+    },
+    {
+      "client": "untagged-release",
+      "confidence": "confirmed",
+      "evidence": {
+        "detail": "tools/sentinel_sources.json not found at v1.9.5",
+        "item": "CC-4"
+      },
+      "first_seen": "2026-11-23",
+      "issue": null,
+      "key": "116bb9aa1600900cb9720366a95e0488212f6770485b9f9e1f455509a1835f5f",
+      "last_seen": "2026-11-30",
+      "rule": "C1",
+      "severity": "info",
+      "state": "reported",
+      "streak": 2,
+      "subject": "contract:CC-4"
+    }
+  ],
+  "private_summary": [
+    {
+      "client": "version-behind",
+      "error": 1,
+      "info": 3,
+      "warning": 0
+    }
+  ],
+  "report_format": "1.0.0",
+  "rule_set_version": "0.1.0",
+  "run": {
+    "commit": null,
+    "date": "2026-11-30",
+    "id": "run-2026-11-30",
+    "layers": []
+  },
+  "sentinel_version": "0.0.0",
+  "summary": {
+    "error": 6,
+    "info": 17,
+    "warning": 0
+  }
+}
