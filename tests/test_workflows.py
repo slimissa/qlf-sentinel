@@ -88,7 +88,8 @@ def test_ci_runs_the_gate() -> None:
     runs = [s.get("run", "") for s in job["steps"]]
     assert "pip install --require-hashes -r constraints.txt" in runs
     assert "pip install --no-deps -e ." in runs
-    assert any("--cov-fail-under=95" in r and "--cov=qlf_sentinel.findings" in r and "--cov=qlf_sentinel.report" in r for r in runs)
+    targets = ("findings", "report", "clients", "rules", "pipeline")
+    assert any("--cov-fail-under=95" in r and all(f"--cov=qlf_sentinel.{m}" in r for m in targets) for r in runs)
     assert "python tools/check_mojibake.py" in runs
 
 

@@ -28,6 +28,6 @@ jobs:
       - name: Install package
         run: pip install --no-deps -e .
       - name: Tests with coverage gate
-        run: pytest --cov=qlf_sentinel.findings --cov=qlf_sentinel.report --cov-fail-under=95
+        run: pytest --cov=qlf_sentinel.findings --cov=qlf_sentinel.report --cov=qlf_sentinel.clients --cov=qlf_sentinel.rules --cov=qlf_sentinel.pipeline --cov-fail-under=95
       - name: Mojibake check
         run: python tools/check_mojibake.py
