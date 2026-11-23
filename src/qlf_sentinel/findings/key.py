@@ -8,7 +8,7 @@ from urllib.parse import urlsplit
 
 _CLIENT = re.compile(r"^[a-z0-9][a-z0-9-]*$")
 _RULE = re.compile(r"^[A-Z][0-9]+$")
-SUBJECT_KINDS = frozenset({"snapshot", "tag", "gate", "url", "code", "contract", "pin", "date"})
+SUBJECT_KINDS = frozenset({"snapshot", "tag", "gate", "url", "code", "contract", "pin", "date", "version"})
 _DEFAULT_PORTS = {"http": 80, "https": 443}
 
 

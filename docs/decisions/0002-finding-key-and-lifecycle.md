@@ -15,7 +15,7 @@ escalate when ignored, and respect maintainer decisions expressed as labels (sno
 - Rule IDs match `^[A-Z][0-9]+$`. Clients are lowercased, stripped and must match
   `^[a-z0-9][a-z0-9-]*$`.
 - Subjects are `kind:value` with kind in `snapshot`, `tag`, `gate`, `url`, `code`, `contract`,
-  `pin`, `date`. URLs are canonicalised: scheme and host lowercased, default ports and fragment
+  `pin`, `date`, `version` (added in session 2 for rule R1). URLs are canonicalised: scheme and host lowercased, default ports and fragment
   dropped, path and query kept byte for byte.
 - `evidence_hash` is the SHA-256 of the canonical JSON of the evidence (sorted keys, compact
   separators, UTF-8).

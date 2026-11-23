@@ -21,7 +21,7 @@ def test_canonical_client() -> None:
             canonical_client(bad)  # type: ignore[arg-type]
 
 
-@pytest.mark.parametrize("kind", ["snapshot", "tag", "gate", "code", "contract", "pin", "date"])
+@pytest.mark.parametrize("kind", ["snapshot", "tag", "gate", "code", "contract", "pin", "date", "version"])
 def test_canonical_subject_plain_kinds(kind: str) -> None:
     assert canonical_subject(kind, "V1 x") == f"{kind}:V1 x"
 
