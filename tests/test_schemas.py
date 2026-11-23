@@ -11,7 +11,7 @@ from jsonschema import Draft202012Validator
 ROOT = Path(__file__).resolve().parents[1]
 SCHEMAS = ROOT / "schema"
 FIXTURES = Path(__file__).resolve().parent / "fixtures" / "schema"
-NAMES = ["sentinel-report", "state-block", "sentinel_gates", "sentinel-config", "client-snapshot"]
+NAMES = ["sentinel-report", "state-block", "sentinel_gates", "sentinel-config", "client-snapshot", "tag-ledger"]
 ID_BASE = "https://github.com/slimissa/qlf-sentinel/schema/"
 
 
