@@ -59,3 +59,12 @@ checked on every test run. Notable rules:
 - Deduplication is exact and stable across runs and across rule-set versions that keep the key.
 - Maintainer intent is honoured but cannot silently cover new evidence.
 - The lifecycle is fully specified by a reviewed table; any change to it is a visible fixture diff.
+
+## Amendment (session 2)
+
+**Labels on non-issue-bearing states (planner-confirmed after session 1b).** At S9 the clearing rule
+reads the real `labels.accepted`. "Labels on any other state are ignored" means that labels cannot
+**move** a non-issue-bearing state. It does not mean the label's value is treated as false for
+`accepted_hash` bookkeeping. Consequently, a resolved finding that returns inside the window while an
+`accepted` label is still on keeps its recorded `accepted_hash`, and the label alone cannot accept
+different evidence.
