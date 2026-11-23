@@ -1,0 +1,35 @@
+{
+  "report_format": "1.0.0",
+  "sentinel_version": "0.0.0",
+  "rule_set_version": "0.1.0",
+  "run": {
+    "id": "2026-11-23-1",
+    "date": "2026-11-23",
+    "commit": null,
+    "layers": []
+  },
+  "clients": [
+    {
+      "registry": "iso4217",
+      "visibility": "public",
+      "tag": "v1.2.3",
+      "tag_commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "main_commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "contract": {
+        "CC-1": true,
+        "CC-2": true,
+        "CC-3": true,
+        "CC-4": true,
+        "CC-5": true,
+        "CC-6": true
+      }
+    }
+  ],
+  "findings": [],
+  "private_summary": [],
+  "summary": {
+    "error": 0,
+    "warning": 0,
+    "info": 0
+  }
+}

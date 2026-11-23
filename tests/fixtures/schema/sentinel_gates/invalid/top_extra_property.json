@@ -1,0 +1,19 @@
+{
+  "gates": [
+    {
+      "id": "pytest",
+      "argv": [
+        "python",
+        "-m",
+        "pytest",
+        "-q"
+      ],
+      "network": false,
+      "timeout_s": 600,
+      "ok_exit_codes": [
+        0
+      ]
+    }
+  ],
+  "version": 1
+}

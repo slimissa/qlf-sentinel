@@ -1,0 +1,113 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/slimissa/qlf-sentinel/schema/sentinel-config.schema.json",
+  "title": "Parsed sentinel.toml",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "clients",
+    "channels",
+    "policy"
+  ],
+  "properties": {
+    "clients": {
+      "type": "object",
+      "minProperties": 1,
+      "propertyNames": {
+        "pattern": "^[a-z0-9][a-z0-9-]*$"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "repo",
+          "visibility"
+        ],
+        "properties": {
+          "repo": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$"
+          },
+          "visibility": {
+            "enum": [
+              "public",
+              "private"
+            ]
+          }
+        }
+      }
+    },
+    "channels": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "github",
+        "telegram",
+        "email"
+      ],
+      "properties": {
+        "github": {
+          "type": "boolean"
+        },
+        "telegram": {
+          "type": "boolean"
+        },
+        "email": {
+          "type": "boolean"
+        }
+      }
+    },
+    "policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "streak_needed_default",
+        "escalate_after",
+        "resolve_after_absent",
+        "reopen_window_days"
+      ],
+      "properties": {
+        "streak_needed_default": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "streak_needed": {
+          "type": "object",
+          "propertyNames": {
+            "pattern": "^[A-Z][0-9]+$"
+          },
+          "additionalProperties": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "escalate_after": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "error",
+            "warning"
+          ],
+          "properties": {
+            "error": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "warning": {
+              "type": "integer",
+              "minimum": 1
+            }
+          }
+        },
+        "resolve_after_absent": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "reopen_window_days": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,115 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/slimissa/qlf-sentinel/schema/state-block.schema.json",
+  "title": "QLF Sentinel persisted finding state",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "key",
+    "state",
+    "severity",
+    "first_seen",
+    "last_seen",
+    "last_run",
+    "streak",
+    "runs_since_open",
+    "absent_runs",
+    "resolved_on",
+    "snoozed_from",
+    "accepted_hash",
+    "evidence_hash",
+    "rule_set_version"
+  ],
+  "properties": {
+    "key": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "state": {
+      "enum": [
+        "watching",
+        "open",
+        "escalated",
+        "resolved",
+        "snoozed",
+        "accepted",
+        "reported"
+      ]
+    },
+    "severity": {
+      "enum": [
+        "info",
+        "warning",
+        "error"
+      ]
+    },
+    "first_seen": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$"
+    },
+    "last_seen": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$"
+    },
+    "last_run": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$"
+    },
+    "streak": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "runs_since_open": {
+      "oneOf": [
+        {
+          "type": "integer",
+          "minimum": 0
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "absent_runs": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "resolved_on": {
+      "oneOf": [
+        {
+          "type": "string",
+          "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "snoozed_from": {
+      "enum": [
+        "open",
+        "escalated",
+        null
+      ]
+    },
+    "accepted_hash": {
+      "oneOf": [
+        {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "evidence_hash": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "rule_set_version": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)(-[0-9A-Za-z.-]+)?(\\+[0-9A-Za-z.-]+)?$"
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "gates": [
+    {
+      "id": "pytest",
+      "argv": [
+        "/bin/bash",
+        "-c",
+        "make"
+      ],
+      "network": false,
+      "timeout_s": 600,
+      "ok_exit_codes": [
+        0
+      ]
+    }
+  ]
+}

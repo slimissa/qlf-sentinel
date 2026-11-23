@@ -1,0 +1,69 @@
+{
+  "report_format": "1.0.0",
+  "sentinel_version": "0.0.0",
+  "rule_set_version": "0.1.0",
+  "run": {
+    "id": "2026-11-23-1",
+    "date": "2026-11-23",
+    "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "layers": [
+      "L0",
+      "L1"
+    ]
+  },
+  "clients": [
+    {
+      "registry": "iso4217",
+      "visibility": "public",
+      "tag": "v1.2.3",
+      "tag_commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "main_commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "contract": {
+        "CC-1": true,
+        "CC-2": true,
+        "CC-3": true,
+        "CC-4": true,
+        "CC-5": true,
+        "CC-6": true
+      }
+    }
+  ],
+  "findings": [
+    {
+      "key": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "rule": "G1",
+      "client": "iso4217",
+      "subject": "tag:v1.2.3",
+      "severity": "error",
+      "confidence": "confirmed",
+      "state": "closed",
+      "first_seen": "2026-11-16",
+      "last_seen": "2026-11-23",
+      "streak": 2,
+      "evidence": {
+        "expected": "v1.2.3",
+        "count": 3,
+        "ok": false,
+        "note": null,
+        "files": [
+          "a",
+          "b"
+        ]
+      },
+      "issue": "slimissa/iso4217#12"
+    }
+  ],
+  "private_summary": [
+    {
+      "client": "asset-identifiers-data",
+      "error": 0,
+      "warning": 1,
+      "info": 0
+    }
+  ],
+  "summary": {
+    "error": 1,
+    "warning": 0,
+    "info": 0
+  }
+}
