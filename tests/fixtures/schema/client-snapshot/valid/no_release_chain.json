@@ -1,0 +1,40 @@
+{
+  "checksums": null,
+  "client": "iso10383",
+  "collected_on": "2026-11-23",
+  "contract": {
+    "CC-1": {
+      "detail": "ok",
+      "status": "satisfied"
+    },
+    "CC-2": {
+      "detail": "no registry snapshot vendored",
+      "status": "not_applicable"
+    },
+    "CC-3": {
+      "detail": "tools/sentinel_gates.json not found",
+      "status": "missing"
+    },
+    "CC-4": {
+      "detail": "absent",
+      "status": "missing"
+    },
+    "CC-5": {
+      "detail": "ok",
+      "status": "satisfied"
+    },
+    "CC-6": {
+      "detail": "ok",
+      "status": "satisfied"
+    }
+  },
+  "file_digests_at_tag": {},
+  "latest_tag": null,
+  "main_commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "release_commits": [],
+  "release_manifest": null,
+  "tags": {},
+  "version_latest_tag": null,
+  "version_main": null,
+  "visibility": "public"
+}
