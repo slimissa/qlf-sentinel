@@ -58,6 +58,337 @@
               "minimum": 0,
               "maximum": 255
             }
+          },
+          "baseline": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {
+              "$ref": "#/$defs/baseline_id"
+            }
+          },
+          "phase": {
+            "enum": [
+              "release",
+              "post_tag",
+              "scheduled"
+            ],
+            "description": "When the gate runs. A missing phase means release."
+          },
+          "schedule": {
+            "enum": [
+              "daily",
+              "weekly"
+            ]
+          },
+          "blocking": {
+            "type": "boolean",
+            "description": "Default true. A non-blocking gate may cover only B9."
+          },
+          "source": {
+            "oneOf": [
+              {
+                "$ref": "#/$defs/workflow_source"
+              },
+              {
+                "$ref": "#/$defs/script_source"
+              }
+            ]
+          }
+        },
+        "dependentRequired": {
+          "baseline": [
+            "phase",
+            "source"
+          ]
+        },
+        "allOf": [
+          {
+            "if": {
+              "required": [
+                "phase"
+              ],
+              "properties": {
+                "phase": {
+                  "const": "scheduled"
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "schedule"
+              ]
+            },
+            "else": {
+              "not": {
+                "required": [
+                  "schedule"
+                ]
+              }
+            }
+          },
+          {
+            "if": {
+              "required": [
+                "blocking"
+              ],
+              "properties": {
+                "blocking": {
+                  "const": false
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "baseline": {
+                  "items": {
+                    "const": "B9"
+                  }
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    "baseline_version": {
+      "const": "1.0"
+    },
+    "baseline_not_applicable": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/not_applicable"
+      },
+      "allOf": [
+        {
+          "contains": {
+            "properties": {
+              "id": {
+                "const": "B1"
+              }
+            }
+          },
+          "minContains": 0,
+          "maxContains": 1
+        },
+        {
+          "contains": {
+            "properties": {
+              "id": {
+                "const": "B2"
+              }
+            }
+          },
+          "minContains": 0,
+          "maxContains": 1
+        },
+        {
+          "contains": {
+            "properties": {
+              "id": {
+                "const": "B3"
+              }
+            }
+          },
+          "minContains": 0,
+          "maxContains": 1
+        },
+        {
+          "contains": {
+            "properties": {
+              "id": {
+                "const": "B4"
+              }
+            }
+          },
+          "minContains": 0,
+          "maxContains": 1
+        },
+        {
+          "contains": {
+            "properties": {
+              "id": {
+                "const": "B5"
+              }
+            }
+          },
+          "minContains": 0,
+          "maxContains": 1
+        },
+        {
+          "contains": {
+            "properties": {
+              "id": {
+                "const": "B6"
+              }
+            }
+          },
+          "minContains": 0,
+          "maxContains": 1
+        },
+        {
+          "contains": {
+            "properties": {
+              "id": {
+                "const": "B7"
+              }
+            }
+          },
+          "minContains": 0,
+          "maxContains": 1
+        },
+        {
+          "contains": {
+            "properties": {
+              "id": {
+                "const": "B8"
+              }
+            }
+          },
+          "minContains": 0,
+          "maxContains": 1
+        },
+        {
+          "contains": {
+            "properties": {
+              "id": {
+                "const": "B9"
+              }
+            }
+          },
+          "minContains": 0,
+          "maxContains": 1
+        },
+        {
+          "contains": {
+            "properties": {
+              "id": {
+                "const": "B10"
+              }
+            }
+          },
+          "minContains": 0,
+          "maxContains": 1
+        },
+        {
+          "contains": {
+            "properties": {
+              "id": {
+                "const": "B11"
+              }
+            }
+          },
+          "minContains": 0,
+          "maxContains": 1
+        },
+        {
+          "contains": {
+            "properties": {
+              "id": {
+                "const": "B12"
+              }
+            }
+          },
+          "minContains": 0,
+          "maxContains": 1
+        },
+        {
+          "contains": {
+            "properties": {
+              "id": {
+                "const": "B13"
+              }
+            }
+          },
+          "minContains": 0,
+          "maxContains": 1
+        }
+      ]
+    }
+  },
+  "if": {
+    "required": [
+      "gates"
+    ],
+    "properties": {
+      "gates": {
+        "contains": {
+          "required": [
+            "baseline"
+          ]
+        }
+      }
+    }
+  },
+  "then": {
+    "required": [
+      "baseline_version"
+    ]
+  },
+  "$defs": {
+    "baseline_id": {
+      "type": "string",
+      "pattern": "^B(1[0-3]|[1-9])$"
+    },
+    "workflow_source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "file",
+        "job",
+        "step"
+      ],
+      "properties": {
+        "file": {
+          "type": "string",
+          "pattern": "^\\.github/workflows/[^/]+\\.ya?ml$"
+        },
+        "job": {
+          "type": "string",
+          "minLength": 1
+        },
+        "step": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "script_source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "file",
+        "marker"
+      ],
+      "properties": {
+        "file": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^(?!/)(?!.*\\.\\.).+$"
+        },
+        "marker": {
+          "type": "string",
+          "minLength": 8
+        }
+      }
+    },
+    "not_applicable": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "reason"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/baseline_id"
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 20,
+          "not": {
+            "pattern": "[Tt][Oo][Dd][Oo]|[Tt][Bb][Dd]|[Ff][Ii][Xx][Mm][Ee]"
           }
         }
       }

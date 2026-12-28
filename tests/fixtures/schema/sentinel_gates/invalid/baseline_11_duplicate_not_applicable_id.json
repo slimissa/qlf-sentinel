@@ -1,0 +1,270 @@
+{
+  "baseline_version": "1.0",
+  "gates": [
+    {
+      "id": "check_release",
+      "argv": [
+        "python3",
+        "tools/check_release.py"
+      ],
+      "network": false,
+      "timeout_s": 60,
+      "ok_exit_codes": [
+        0
+      ],
+      "baseline": [
+        "B1",
+        "B2"
+      ],
+      "phase": "release",
+      "source": {
+        "file": "scripts/release.sh",
+        "marker": "tools/check_release.py"
+      }
+    },
+    {
+      "id": "gen_facts",
+      "argv": [
+        "python3",
+        "tools/gen_facts.py",
+        "--check"
+      ],
+      "network": false,
+      "timeout_s": 60,
+      "ok_exit_codes": [
+        0
+      ],
+      "baseline": [
+        "B3"
+      ],
+      "phase": "release",
+      "source": {
+        "file": ".github/workflows/release.yml",
+        "job": "gate",
+        "step": "Doc numbers are generated"
+      }
+    },
+    {
+      "id": "check_mojibake",
+      "argv": [
+        "python3",
+        "tools/check_mojibake.py"
+      ],
+      "network": false,
+      "timeout_s": 60,
+      "ok_exit_codes": [
+        0
+      ],
+      "baseline": [
+        "B4"
+      ],
+      "phase": "release",
+      "source": {
+        "file": ".github/workflows/release.yml",
+        "job": "gate",
+        "step": "Mojibake"
+      }
+    },
+    {
+      "id": "check_links",
+      "argv": [
+        "python3",
+        "tools/check_doc_links.py",
+        "--external"
+      ],
+      "network": true,
+      "timeout_s": 600,
+      "ok_exit_codes": [
+        0
+      ],
+      "baseline": [
+        "B5"
+      ],
+      "phase": "scheduled",
+      "schedule": "weekly",
+      "source": {
+        "file": ".github/workflows/scheduled.yml",
+        "job": "links",
+        "step": "External links"
+      }
+    },
+    {
+      "id": "check_recheck_dates",
+      "argv": [
+        "python3",
+        "tools/check_recheck_dates.py"
+      ],
+      "network": false,
+      "timeout_s": 60,
+      "ok_exit_codes": [
+        0
+      ],
+      "baseline": [
+        "B6"
+      ],
+      "phase": "scheduled",
+      "schedule": "daily",
+      "source": {
+        "file": ".github/workflows/scheduled.yml",
+        "job": "recheck",
+        "step": "Recheck dates"
+      }
+    },
+    {
+      "id": "check_snapshot_freshness",
+      "argv": [
+        "python3",
+        "tools/check_snapshot_freshness.py"
+      ],
+      "network": false,
+      "timeout_s": 60,
+      "ok_exit_codes": [
+        0
+      ],
+      "baseline": [
+        "B7"
+      ],
+      "phase": "release",
+      "source": {
+        "file": ".github/workflows/release.yml",
+        "job": "gate",
+        "step": "Snapshot freshness"
+      }
+    },
+    {
+      "id": "check_siblings_current",
+      "argv": [
+        "python3",
+        "tools/check_siblings_current.py"
+      ],
+      "network": true,
+      "timeout_s": 600,
+      "ok_exit_codes": [
+        0
+      ],
+      "baseline": [
+        "B8"
+      ],
+      "phase": "scheduled",
+      "schedule": "daily",
+      "source": {
+        "file": ".github/workflows/scheduled.yml",
+        "job": "siblings",
+        "step": "Sibling currency"
+      }
+    },
+    {
+      "id": "audit_comparison_deps",
+      "argv": [
+        "python3",
+        "-m",
+        "pip_audit",
+        "-r",
+        "requirements-compare.txt"
+      ],
+      "network": true,
+      "timeout_s": 600,
+      "ok_exit_codes": [
+        0
+      ],
+      "baseline": [
+        "B9"
+      ],
+      "phase": "scheduled",
+      "schedule": "weekly",
+      "blocking": false,
+      "source": {
+        "file": ".github/workflows/scheduled.yml",
+        "job": "audit",
+        "step": "Audit comparison-only dependencies"
+      }
+    },
+    {
+      "id": "check_export_drift",
+      "argv": [
+        "python3",
+        "tools/export.py",
+        "--check"
+      ],
+      "network": false,
+      "timeout_s": 60,
+      "ok_exit_codes": [
+        0
+      ],
+      "baseline": [
+        "B11"
+      ],
+      "phase": "release",
+      "source": {
+        "file": "tools/export.py",
+        "marker": "def check_drift("
+      }
+    },
+    {
+      "id": "check_published_tag",
+      "argv": [
+        "python3",
+        "tools/check_published_tag.py"
+      ],
+      "network": true,
+      "timeout_s": 300,
+      "ok_exit_codes": [
+        0
+      ],
+      "baseline": [
+        "B12"
+      ],
+      "phase": "post_tag",
+      "source": {
+        "file": ".github/workflows/release.yml",
+        "job": "post_tag",
+        "step": "Published tag"
+      }
+    },
+    {
+      "id": "check_author_name",
+      "argv": [
+        "python3",
+        "tools/check_author_name.py"
+      ],
+      "network": false,
+      "timeout_s": 60,
+      "ok_exit_codes": [
+        0
+      ],
+      "baseline": [
+        "B13"
+      ],
+      "phase": "release",
+      "source": {
+        "file": ".github/workflows/release.yml",
+        "job": "gate",
+        "step": "Author name"
+      }
+    },
+    {
+      "id": "tests",
+      "argv": [
+        "python3",
+        "-m",
+        "pytest",
+        "-q"
+      ],
+      "network": false,
+      "timeout_s": 900,
+      "ok_exit_codes": [
+        0
+      ]
+    }
+  ],
+  "baseline_not_applicable": [
+    {
+      "id": "B10",
+      "reason": "the registry ships no language wrappers, so no cross-language fixture exists"
+    },
+    {
+      "id": "B10",
+      "reason": "a second, different reason for the same baseline item"
+    }
+  ]
+}
