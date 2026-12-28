@@ -1,0 +1,179 @@
+{
+  "gates": [
+    {
+      "id": "validate",
+      "argv": [
+        "python3",
+        "tools/validate.py"
+      ],
+      "network": false,
+      "timeout_s": 60,
+      "ok_exit_codes": [
+        0
+      ]
+    },
+    {
+      "id": "vendor_snapshots",
+      "argv": [
+        "python3",
+        "tools/vendor_snapshots.py",
+        "--check"
+      ],
+      "network": true,
+      "timeout_s": 300,
+      "ok_exit_codes": [
+        0
+      ]
+    },
+    {
+      "id": "vendor_fpml",
+      "argv": [
+        "python3",
+        "tools/vendor_fpml.py",
+        "--check"
+      ],
+      "network": false,
+      "timeout_s": 60,
+      "ok_exit_codes": [
+        0
+      ]
+    },
+    {
+      "id": "check_snapshot_freshness",
+      "argv": [
+        "python3",
+        "tools/check_snapshot_freshness.py"
+      ],
+      "network": false,
+      "timeout_s": 60,
+      "ok_exit_codes": [
+        0
+      ]
+    },
+    {
+      "id": "check_recheck_dates",
+      "argv": [
+        "python3",
+        "tools/check_recheck_dates.py"
+      ],
+      "network": false,
+      "timeout_s": 60,
+      "ok_exit_codes": [
+        0
+      ]
+    },
+    {
+      "id": "check_coverage",
+      "argv": [
+        "python3",
+        "tools/check_coverage.py"
+      ],
+      "network": false,
+      "timeout_s": 60,
+      "ok_exit_codes": [
+        0
+      ]
+    },
+    {
+      "id": "quantlib_oracle",
+      "argv": [
+        "python3",
+        "tools/quantlib_oracle.py",
+        "--check"
+      ],
+      "network": false,
+      "timeout_s": 60,
+      "ok_exit_codes": [
+        0
+      ]
+    },
+    {
+      "id": "check_mojibake",
+      "argv": [
+        "python3",
+        "tools/check_mojibake.py"
+      ],
+      "network": false,
+      "timeout_s": 60,
+      "ok_exit_codes": [
+        0
+      ]
+    },
+    {
+      "id": "check_author_name",
+      "argv": [
+        "python3",
+        "tools/check_author_name.py"
+      ],
+      "network": false,
+      "timeout_s": 60,
+      "ok_exit_codes": [
+        0
+      ]
+    },
+    {
+      "id": "check_doc_links",
+      "argv": [
+        "python3",
+        "tools/check_doc_links.py"
+      ],
+      "network": false,
+      "timeout_s": 60,
+      "ok_exit_codes": [
+        0
+      ]
+    },
+    {
+      "id": "gen_facts",
+      "argv": [
+        "python3",
+        "tools/gen_facts.py",
+        "--check"
+      ],
+      "network": false,
+      "timeout_s": 60,
+      "ok_exit_codes": [
+        0
+      ]
+    },
+    {
+      "id": "check_release",
+      "argv": [
+        "python3",
+        "tools/check_release.py"
+      ],
+      "network": false,
+      "timeout_s": 60,
+      "ok_exit_codes": [
+        0
+      ]
+    },
+    {
+      "id": "pytest",
+      "argv": [
+        "python3",
+        "-m",
+        "pytest",
+        "-q"
+      ],
+      "network": false,
+      "timeout_s": 900,
+      "ok_exit_codes": [
+        0
+      ]
+    },
+    {
+      "id": "check_siblings_current",
+      "argv": [
+        "python3",
+        "tools/check_siblings_current.py",
+        "--release"
+      ],
+      "network": true,
+      "timeout_s": 600,
+      "ok_exit_codes": [
+        0
+      ]
+    }
+  ]
+}

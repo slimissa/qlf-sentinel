@@ -1,0 +1,31 @@
+{
+  "gates": [
+    {"id": "derive_verification", "argv": ["python3", "tools/derive_verification.py", "--check"], "network": false, "timeout_s": 60, "ok_exit_codes": [0]},
+    {"id": "build", "argv": ["python3", "tools/build.py", "--check"], "network": false, "timeout_s": 60, "ok_exit_codes": [0]},
+    {"id": "validate", "argv": ["python3", "tools/validate.py"], "network": false, "timeout_s": 60, "ok_exit_codes": [0]},
+    {"id": "check_verification", "argv": ["python3", "tools/check_verification.py"], "network": false, "timeout_s": 60, "ok_exit_codes": [0]},
+    {"id": "check_divergence", "argv": ["python3", "tools/check_divergence.py"], "network": false, "timeout_s": 60, "ok_exit_codes": [0]},
+    {"id": "sync_wrappers", "argv": ["python3", "tools/sync_wrappers.py", "--check"], "network": false, "timeout_s": 60, "ok_exit_codes": [0]},
+    {"id": "vendor_snapshots", "argv": ["python3", "tools/vendor_snapshots.py", "--check"], "network": true, "timeout_s": 600, "ok_exit_codes": [0]},
+    {"id": "vendor_fpml", "argv": ["python3", "tools/vendor_fpml.py", "--check"], "network": false, "timeout_s": 60, "ok_exit_codes": [0]},
+    {"id": "check_snapshot_freshness", "argv": ["python3", "tools/check_snapshot_freshness.py"], "network": false, "timeout_s": 60, "ok_exit_codes": [0]},
+    {"id": "check_currency_codes", "argv": ["python3", "tools/check_currency_codes.py"], "network": false, "timeout_s": 60, "ok_exit_codes": [0]},
+    {"id": "check_country_codes", "argv": ["python3", "tools/check_country_codes.py"], "network": false, "timeout_s": 60, "ok_exit_codes": [0]},
+    {"id": "check_mic_codes", "argv": ["python3", "tools/check_mic_codes.py"], "network": false, "timeout_s": 60, "ok_exit_codes": [0]},
+    {"id": "check_business_centers", "argv": ["python3", "tools/check_business_centers.py"], "network": false, "timeout_s": 60, "ok_exit_codes": [0]},
+    {"id": "check_recheck_dates", "argv": ["python3", "tools/check_recheck_dates.py"], "network": false, "timeout_s": 60, "ok_exit_codes": [0]},
+    {"id": "check_expiring_sources", "argv": ["python3", "tools/check_expiring_sources.py"], "network": false, "timeout_s": 60, "ok_exit_codes": [0]},
+    {"id": "check_stale_verifications", "argv": ["python3", "tools/check_stale_verifications.py"], "network": false, "timeout_s": 60, "ok_exit_codes": [0]},
+    {"id": "update_facts", "argv": ["python3", "tools/update_facts.py", "--check"], "network": false, "timeout_s": 60, "ok_exit_codes": [0]},
+    {"id": "check_doc_facts", "argv": ["python3", "tools/check_doc_facts.py"], "network": false, "timeout_s": 60, "ok_exit_codes": [0]},
+    {"id": "check_mojibake", "argv": ["python3", "tools/check_mojibake.py"], "network": false, "timeout_s": 60, "ok_exit_codes": [0]},
+    {"id": "check_author_name", "argv": ["python3", "tools/check_author_name.py"], "network": false, "timeout_s": 60, "ok_exit_codes": [0]},
+    {"id": "check_doc_links", "argv": ["python3", "tools/check_doc_links.py"], "network": false, "timeout_s": 60, "ok_exit_codes": [0]},
+    {"id": "check_changelog_order", "argv": ["python3", "tools/check_changelog_order.py"], "network": false, "timeout_s": 60, "ok_exit_codes": [0]},
+    {"id": "check_release_claims", "argv": ["python3", "tools/check_release_claims.py"], "network": false, "timeout_s": 60, "ok_exit_codes": [0]},
+    {"id": "check_rules_refs", "argv": ["python3", "tools/check_rules_refs.py"], "network": false, "timeout_s": 60, "ok_exit_codes": [0]},
+    {"id": "gen_sentinel_sources", "argv": ["python3", "tools/gen_sentinel_sources.py", "--check"], "network": false, "timeout_s": 60, "ok_exit_codes": [0]},
+    {"id": "check_version_consistency", "argv": ["python3", "tools/check_version_consistency.py"], "network": false, "timeout_s": 60, "ok_exit_codes": [0]},
+    {"id": "tests", "argv": ["python3", "-m", "pytest", "-q"], "network": false, "timeout_s": 600, "ok_exit_codes": [0]}
+  ]
+}
