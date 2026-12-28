@@ -1,0 +1,9 @@
+{
+  "gates": [],
+  "baseline_not_applicable": [
+    {
+      "id": "B10",
+      "reason": "the registry ships no wrappers at all"
+    }
+  ]
+}

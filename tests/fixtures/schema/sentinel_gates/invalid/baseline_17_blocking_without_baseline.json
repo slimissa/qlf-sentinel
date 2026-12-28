@@ -1,0 +1,17 @@
+{
+  "gates": [
+    {
+      "id": "audit",
+      "argv": [
+        "python3",
+        "tools/audit.py"
+      ],
+      "network": false,
+      "timeout_s": 60,
+      "ok_exit_codes": [
+        0
+      ],
+      "blocking": false
+    }
+  ]
+}

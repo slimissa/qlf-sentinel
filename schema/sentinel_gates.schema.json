@@ -100,6 +100,9 @@
           "baseline": [
             "phase",
             "source"
+          ],
+          "blocking": [
+            "baseline"
           ]
         },
         "allOf": [
@@ -308,18 +311,27 @@
     }
   },
   "if": {
-    "required": [
-      "gates"
-    ],
-    "properties": {
-      "gates": {
-        "contains": {
-          "required": [
-            "baseline"
-          ]
+    "anyOf": [
+      {
+        "required": [
+          "gates"
+        ],
+        "properties": {
+          "gates": {
+            "contains": {
+              "required": [
+                "baseline"
+              ]
+            }
+          }
         }
+      },
+      {
+        "required": [
+          "baseline_not_applicable"
+        ]
       }
-    }
+    ]
   },
   "then": {
     "required": [

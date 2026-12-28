@@ -5,6 +5,13 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Changed
+
+- CC-3 baseline 1.0: "each B-id exactly once" is replaced by a coverage rule (at least one gate in
+  the required phase, or one not-applicable entry, never both; extra gates allowed where the table
+  allows them). `baseline_version` is now also required by `baseline_not_applicable`, and `blocking`
+  requires `baseline` (ADR 0009 amendment).
+
 ### Added
 
 - Session 2c: CC-3 release baseline 1.0 in `schema/sentinel_gates.schema.json`: optional gate fields

@@ -129,16 +129,17 @@ Sentinel itself executes only those release gates that declare `network: false`.
 constraints that span entries cannot be expressed in JSON Schema; they are **checked by Sentinel,
 session 4** (rules C2, C3 and C4):
 
-- each B-id appears exactly once: in some gate's `baseline` or in one `baseline_not_applicable`
-  entry, never both;
-- each B-id is covered by a gate in its required phase (table above);
+- **coverage**: each B-id is covered either by at least one gate in its required phase (table
+  above) or by one `baseline_not_applicable` entry, never both. More gates for the same B-id are
+  allowed, in any phase the table lists for that item (B6 and B8: a release gate as well; B9: a
+  non-blocking scheduled gate for comparison-only dependencies);
 - `baseline_not_applicable` is used only in the cases the table allows;
 - each `source` resolves at the tag: the workflow file has that job and step, or the script file
   contains the marker. A `source` that does not resolve is a **warning**, never a failure.
 
-The table's "as well" cases (a release gate in addition to the scheduled one for B6 and B8, and a
-second, non-blocking B9 gate) mean that one B-id can appear in two gates; how that reconciles with
-"exactly once" is settled with rules C2 to C4 in session 4.
+**Schema rules added on 2026-12-29.** `baseline_version` is required as soon as any gate has
+`baseline` or the file has `baseline_not_applicable` (a not-applicable entry also refers to baseline
+1.0). `blocking` requires `baseline`: it only has a meaning relative to the baseline.
 
 **Example.** A complete, valid inventory (identical to
 `tests/fixtures/schema/sentinel_gates/valid/baseline_full.json`; a test keeps them identical):

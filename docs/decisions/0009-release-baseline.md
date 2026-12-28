@@ -36,7 +36,7 @@ an item does not apply. The CC-3 schema was closed and refused any such field.
   on time or the outside world. Neither belongs in a release run. Of the release gates, Sentinel runs
   only those with `network: false`, so that a gate job needs no network and no credentials. The runner
   rule in `docs/client-contract.md` states the same selection for any tool that executes the file.
-- **Cross-entry constraints are rules, not schema.** "Each B-id exactly once", the required phase per
+- **Cross-entry constraints are rules, not schema.** Coverage of each B-id, the required phase per
   B-id, the allowed not-applicable cases and source resolution span entries or need the repository.
   JSON Schema cannot express them; rules C2, C3 and C4 (session 4) check them.
 
@@ -47,3 +47,13 @@ an item does not apply. The CC-3 schema was closed and refused any such field.
   phase). The schema guarantees shape, not coverage.
 - A command that runs at release and on a schedule appears twice; the duplication is visible and
   intended.
+
+## Amendment (2026-12-29)
+
+- **Coverage replaces "exactly once".** The first wording ("each B-id appears exactly once") contradicted
+  the table's own "as well" cases for B6, B8 and B9. The rule is now: each B-id is covered either by at
+  least one gate in its required phase or by one not-applicable entry, never both; more gates for the
+  same B-id are allowed in the phases the table lists. Rule C2 (session 4) checks it.
+- **`baseline_version` is required by `baseline_not_applicable` too**, since a not-applicable entry
+  refers to baseline 1.0 as much as a gate's `baseline` does.
+- **`blocking` requires `baseline`.** It only has a meaning relative to the baseline.

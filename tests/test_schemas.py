@@ -103,6 +103,8 @@ BASELINE_INVALID = {
     "baseline_13_script_source_dotdot": ("/gates/0/source", "oneOf"),
     "baseline_14_workflow_source_outside_workflows": ("/gates/1/source", "oneOf"),
     "baseline_15_unknown_gate_key": ("/gates/0", "additionalProperties"),
+    "baseline_16_not_applicable_without_version": ("/", "required"),
+    "baseline_17_blocking_without_baseline": ("/gates/0", "dependentRequired"),
 }
 
 
@@ -148,7 +150,7 @@ def test_main_baseline_fixture_uses_every_new_field() -> None:
 @pytest.mark.parametrize(
     "gate,ok",
     [
-        ({"blocking": False}, True),  # non-blocking without baseline
+        ({"blocking": False}, False),  # blocking only has a meaning relative to the baseline
         ({"blocking": False, "baseline": ["B9"], "phase": "scheduled", "schedule": "weekly",
           "source": {"file": "tools/audit.py", "marker": "def audit("}}, True),
         ({"blocking": False, "baseline": ["B9", "B4"], "phase": "release",
@@ -178,7 +180,7 @@ def test_baseline_gate_rules(gate: dict, ok: bool) -> None:
      ("FixMe once wrappers are published", False), ("the registry ships no wrappers at all", True)],
 )
 def test_not_applicable_reason(reason: str, ok: bool) -> None:
-    doc = {"gates": [], "baseline_not_applicable": [{"id": "B10", "reason": reason}]}
+    doc = {"baseline_version": "1.0", "gates": [], "baseline_not_applicable": [{"id": "B10", "reason": reason}]}
     assert (list(_gates_validator().iter_errors(doc)) == []) is ok
 
 
