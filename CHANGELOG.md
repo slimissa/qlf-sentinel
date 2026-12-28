@@ -7,6 +7,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+- Session 2c: CC-3 release baseline 1.0 in `schema/sentinel_gates.schema.json`: optional gate fields
+  `baseline`, `phase`, `schedule`, `blocking` and `source`, and top-level `baseline_version` and
+  `baseline_not_applicable`. The extension is additive: every inventory valid before stays valid.
+- Session 2c: the baseline 1.0 table, the one-gate-one-phase rule and the runner rule in
+  `docs/client-contract.md`, and ADR 0009.
 - Session 2b: per-client `release_subject` in `sentinel.toml`, validated as an anchored regex with one
   version capture group. iso3166's subject is read from its own release script.
 - Session 2b: rule R1 reports `version:invalid` for a `VERSION` that is not `X.Y.Z`.

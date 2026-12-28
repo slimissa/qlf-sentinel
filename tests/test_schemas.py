@@ -180,3 +180,18 @@ def test_baseline_gate_rules(gate: dict, ok: bool) -> None:
 def test_not_applicable_reason(reason: str, ok: bool) -> None:
     doc = {"gates": [], "baseline_not_applicable": [{"id": "B10", "reason": reason}]}
     assert (list(_gates_validator().iter_errors(doc)) == []) is ok
+
+
+def test_contract_example_is_identical_to_main_baseline_fixture() -> None:
+    doc = (ROOT / "docs" / "client-contract.md").read_text(encoding="utf-8")
+    start = doc.index("<!-- baseline-example:start -->\n```json\n") + len("<!-- baseline-example:start -->\n```json\n")
+    end = doc.index("```\n<!-- baseline-example:end -->")
+    fixture = (FIXTURES / GATES / "valid" / "baseline_full.json").read_text(encoding="utf-8")
+    assert doc[start:end] == fixture
+
+
+def test_contract_states_the_runner_rule_word_for_word() -> None:
+    doc = (ROOT / "docs" / "client-contract.md").read_text(encoding="utf-8")
+    rule = ("A tool that executes `sentinel_gates.json` selects gates whose `phase` is `release` "
+            "(a missing `phase` means `release`) and never runs `post_tag` or `scheduled` gates.")
+    assert rule in doc
